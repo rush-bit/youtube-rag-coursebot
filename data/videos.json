@@ -1,0 +1,44 @@
+[
+  {
+    "video_id": "9He4UBLyk8Y",
+    "course": "Front End Developer Learning Path",
+    "section": "Introduction",
+    "video_title": "Front End Developer Roadmap"
+  },
+  {
+    "video_id": "916GWv2Qs08",
+    "course": "Front End Developer Learning Path",
+    "section": "Frontend Fundamentals",
+    "video_title": "HTML Tutorial - Website Crash Course for Beginners"
+  },
+  {
+    "video_id": "OXGznpKZ_sA",
+    "course": "Front End Developer Learning Path",
+    "section": "Frontend Fundamentals",
+    "video_title": "CSS Tutorial - Full Course for Beginners"
+  },
+  {
+    "video_id": "WPqXP_kLzpo",
+    "course": "Front End Developer Learning Path",
+    "section": "Development Tools",
+    "video_title": "Visual Studio Code Crash Course"
+  },
+  {
+    "video_id": "jS4aFq5-91M",
+    "course": "Front End Developer Learning Path",
+    "section": "Frontend Fundamentals",
+    "video_title": "JavaScript Programming - Full Course"
+  },
+  {
+    "video_id": "krfUjg0S2uI",
+    "course": "Front End Developer Learning Path",
+    "section": "Practice",
+    "video_title": "Build a Simple Website with HTML, CSS, JavaScript – Course for Beginners"
+  },
+  {
+    "video_id": "y51Cv4wnsPw",
+    "course": "Front End Developer Learning Path",
+    "section": "Practice",
+    "video_title": "Web App Tutorial - JavaScript, Mobile First, Accessibility, Persistent Data, Sass"
+  }
+]
