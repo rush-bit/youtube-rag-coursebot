@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound
 
@@ -53,6 +54,7 @@ def main():
             json.dump(output, out, indent=2)
 
         print(f"[SAVED] {output_path}")
+        time.sleep(2)
 
 if __name__ == "__main__":
     main()

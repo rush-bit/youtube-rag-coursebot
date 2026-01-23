@@ -1,44 +1,44 @@
 [
   {
-    "video_id": "9He4UBLyk8Y",
-    "course": "Front End Developer Learning Path",
+    "video_id": "GoXwIVyNvX0",
+    "course": "Java Tutorials",
     "section": "Introduction",
-    "video_title": "Front End Developer Roadmap"
+    "video_title": "Intro to Java Programming - Course for Absolute Beginners"
   },
   {
-    "video_id": "916GWv2Qs08",
-    "course": "Front End Developer Learning Path",
-    "section": "Frontend Fundamentals",
-    "video_title": "HTML Tutorial - Website Crash Course for Beginners"
+    "video_id": "rPSL1alFIjI",
+    "course": "Java Tutorials",
+    "section": "Functional Programming",
+    "video_title": "Functional Programming in Java - Full Course"
   },
   {
-    "video_id": "OXGznpKZ_sA",
-    "course": "Front End Developer Learning Path",
-    "section": "Frontend Fundamentals",
-    "video_title": "CSS Tutorial - Full Course for Beginners"
+    "video_id": "vtPkZShrvXQ",
+    "course": "Java Tutorials",
+    "section": "Java Frameworks",
+    "video_title": "Spring Boot Tutorial for Beginners (Java Framework)"
   },
   {
-    "video_id": "WPqXP_kLzpo",
-    "course": "Front End Developer Learning Path",
-    "section": "Development Tools",
-    "video_title": "Visual Studio Code Crash Course"
+    "video_id": "grEKMHGYyns",
+    "course": "Java Tutorials",
+    "section": "Advanced Java",
+    "video_title": "Learn Java 8 - Full Tutorial for Beginners"
   },
   {
-    "video_id": "jS4aFq5-91M",
-    "course": "Front End Developer Learning Path",
-    "section": "Frontend Fundamentals",
-    "video_title": "JavaScript Programming - Full Course"
+    "video_id": "RBSGKlAvoiM",
+    "course": "Java Tutorials",
+    "section": "Advanced Java",
+    "video_title": "Data Structures Easy to Advanced Course - Full Tutorial from a Google Engineer"
   },
   {
-    "video_id": "krfUjg0S2uI",
-    "course": "Front End Developer Learning Path",
-    "section": "Practice",
-    "video_title": "Build a Simple Website with HTML, CSS, JavaScript – Course for Beginners"
+    "video_id": "DKlTBBuc32c",
+    "course": "Java Tutorials",
+    "section": "Java Frameworks",
+    "video_title": "Spring Boot and Angular Tutorial - Build a Reddit Clone (Coding Project)"
   },
   {
-    "video_id": "y51Cv4wnsPw",
-    "course": "Front End Developer Learning Path",
-    "section": "Practice",
-    "video_title": "Web App Tutorial - JavaScript, Mobile First, Accessibility, Persistent Data, Sass"
+    "video_id": "fis26HvvDII",
+    "course": "Java Tutorials",
+    "section": "Android Development",
+    "video_title": "Android Development for Beginners - Full Course"
   }
 ]

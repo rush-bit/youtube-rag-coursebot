@@ -1,0 +1,4059 @@
+{
+  "video_id": "vtPkZShrvXQ",
+  "course": "Java Tutorials",
+  "section": "Java Frameworks",
+  "video_title": "Spring Boot Tutorial for Beginners (Java Framework)",
+  "url": "https://www.youtube.com/watch?v=vtPkZShrvXQ",
+  "transcript": [
+    {
+      "text": "Hi, welcome to amigos code. My name is Nelson.\u00a0\nAnd in this crash course, I'm going to teach\u00a0\u00a0",
+      "start": 0.0,
+      "duration": 4.83
+    },
+    {
+      "text": "you everything you need to know about Spring\u00a0\nBoot Spring Boot. It's an amazing framework for\u00a0\u00a0",
+      "start": 4.83,
+      "duration": 5.07
+    },
+    {
+      "text": "building Java applications very fast. Recently,\u00a0\nNetflix just announced that they'll be switching\u00a0\u00a0",
+      "start": 9.9,
+      "duration": 6.51
+    },
+    {
+      "text": "their entire back end to Spring Boot. And this\u00a0\nis because Spring Boot is so solid, that there's\u00a0\u00a0",
+      "start": 16.41,
+      "duration": 8.43
+    },
+    {
+      "text": "no need for you to reinvent the wheel. So they\u00a0\nprovide things such as connectivity to databases,\u00a0\u00a0",
+      "start": 24.84,
+      "duration": 6.15
+    },
+    {
+      "text": "jetty servers, metrics configuration, and pretty\u00a0\nmuch instead of you having to configure the low\u00a0\u00a0",
+      "start": 30.99,
+      "duration": 8.22
+    },
+    {
+      "text": "level code to get up and running, you can simply\u00a0\nuse Spring Boot and get off the ground very\u00a0\u00a0",
+      "start": 39.21,
+      "duration": 6.09
+    },
+    {
+      "text": "quick. So first, I'm going to show you exactly\u00a0\nhow to use Spring Boot dependency injection,\u00a0\u00a0",
+      "start": 45.3,
+      "duration": 5.16
+    },
+    {
+      "text": "and how to implement to an interface where we will\u00a0\nhave an in memory database, and then I'm going to\u00a0\u00a0",
+      "start": 50.46,
+      "duration": 6.48
+    },
+    {
+      "text": "show you exactly how to connect to a real database\u00a0\nrunning on Docker. So without further ado,\u00a0\u00a0",
+      "start": 56.94,
+      "duration": 7.68
+    },
+    {
+      "text": "let's get started. Alright, amigos, welcome to\u00a0\namigos code. In this video, I want to teach you\u00a0\u00a0",
+      "start": 64.62,
+      "duration": 7.05
+    },
+    {
+      "text": "exactly how to use Spring Boot 2.0. Spring\u00a0\nBoot is by far one of the best frameworks\u00a0\u00a0",
+      "start": 71.67,
+      "duration": 5.55
+    },
+    {
+      "text": "for building applications in the Java world. So\u00a0\nif you want to build an enterprise application,\u00a0\u00a0",
+      "start": 77.22,
+      "duration": 6.3
+    },
+    {
+      "text": "you can use Spring Boot, or if you want to\u00a0\nprototype an idea and see whether you know,\u00a0\u00a0",
+      "start": 83.52,
+      "duration": 6.78
+    },
+    {
+      "text": "it works that you can use Spring Boot because\u00a0\nit makes it very easy to build applications. And\u00a0\u00a0",
+      "start": 90.3,
+      "duration": 5.46
+    },
+    {
+      "text": "basically, Spring Boot provides you a platform for\u00a0\nbuilding back end applications. And not only that,\u00a0\u00a0",
+      "start": 95.76,
+      "duration": 6.81
+    },
+    {
+      "text": "you can also build web applications as well. So in\u00a0\nthis video, let's go ahead and build this awesome\u00a0\u00a0",
+      "start": 102.57,
+      "duration": 6.36
+    },
+    {
+      "text": "API, where any client can submit a request. So\u00a0\nthese requests could be a get request, post,\u00a0\u00a0",
+      "start": 108.93,
+      "duration": 9.57
+    },
+    {
+      "text": "delete, and put. And then we're going to take\u00a0\nthat request, and within the API layer or control\u00a0\u00a0",
+      "start": 118.5,
+      "duration": 7.98
+    },
+    {
+      "text": "layer, so this is where we receive the requests,\u00a0\nwe're going to send that to the service layer. And\u00a0\u00a0",
+      "start": 126.48,
+      "duration": 6.42
+    },
+    {
+      "text": "basically, the service layer is responsible to\u00a0\nhandle all the business logic that you may have\u00a0\u00a0",
+      "start": 132.9,
+      "duration": 4.92
+    },
+    {
+      "text": "within your application. After you perform some\u00a0\nbusiness logic, then you might decide to use a\u00a0\u00a0",
+      "start": 137.82,
+      "duration": 7.53
+    },
+    {
+      "text": "database to perform some various CRUD operations.\u00a0\nAnd basically, so this layer right here,\u00a0\u00a0",
+      "start": 145.35,
+      "duration": 7.23
+    },
+    {
+      "text": "so this layer is responsible to connect to any\u00a0\ndatabase of your choice. So the cool thing about\u00a0\u00a0",
+      "start": 152.58,
+      "duration": 6.57
+    },
+    {
+      "text": "Spring Boot and dependency injection is that you\u00a0\ncan start with an implementation. And then if\u00a0\u00a0",
+      "start": 159.15,
+      "duration": 6.12
+    },
+    {
+      "text": "you want to switch to a different database, you\u00a0\nsimply have to change one line of code. And I'm\u00a0\u00a0",
+      "start": 165.27,
+      "duration": 5.28
+    },
+    {
+      "text": "going to show you exactly how to do that with the\u00a0\npendency injection. So after you submit the actual\u00a0\u00a0",
+      "start": 170.55,
+      "duration": 8.49
+    },
+    {
+      "text": "request from any clients, so the clients could\u00a0\nbe an iOS app, a react or even an Android app,\u00a0\u00a0",
+      "start": 179.04,
+      "duration": 7.5
+    },
+    {
+      "text": "the request will go through all these layers, and\u00a0\nthen go back with a response to the client. So the\u00a0\u00a0",
+      "start": 186.54,
+      "duration": 8.13
+    },
+    {
+      "text": "response could actually be, for example, a JSON\u00a0\npayload, or an image, or a status code of 200 500,\u00a0\u00a0",
+      "start": 194.67,
+      "duration": 8.22
+    },
+    {
+      "text": "so on and so forth. So if you want to learn the\u00a0\nbest framework for building Java applications,\u00a0\u00a0",
+      "start": 202.89,
+      "duration": 5.19
+    },
+    {
+      "text": "stick to this video, because there is a lot to\u00a0\ncover. And I'm pretty sure that after this video,\u00a0\u00a0",
+      "start": 208.08,
+      "duration": 5.43
+    },
+    {
+      "text": "you will be very comfortable building back\u00a0\nend applications with Spring Boot. So let's\u00a0\u00a0",
+      "start": 213.51,
+      "duration": 7.02
+    },
+    {
+      "text": "go ahead and get started. So the very first\u00a0\nthing that I want you to do is to navigate\u00a0\u00a0",
+      "start": 220.53,
+      "duration": 4.53
+    },
+    {
+      "text": "to this website start.spring.io. And basically,\u00a0\nthis website, you can see that it's it's titled\u00a0\u00a0",
+      "start": 225.06,
+      "duration": 7.98
+    },
+    {
+      "text": "spring initializer. And basically allows\u00a0\nyou to bootstrap your application by picking\u00a0\u00a0",
+      "start": 233.04,
+      "duration": 5.58
+    },
+    {
+      "text": "dependencies and configuring the actual project.\u00a0\nSo go ahead and generate a project with Maven,\u00a0\u00a0",
+      "start": 238.62,
+      "duration": 6.66
+    },
+    {
+      "text": "we can see that you can be Gradle. And then\u00a0\nyou have the option to code with Java kotlin\u00a0\u00a0",
+      "start": 245.28,
+      "duration": 6.99
+    },
+    {
+      "text": "or groovy. So I'm gonna stick with Java. And then\u00a0\nfor the actual version, make sure that it is above\u00a0\u00a0",
+      "start": 252.27,
+      "duration": 6.24
+    },
+    {
+      "text": "2.0. So I've got a video on 1.5. And basically,\u00a0\nI just want to make sure that you guys have the\u00a0\u00a0",
+      "start": 258.51,
+      "duration": 8.31
+    },
+    {
+      "text": "latest version, so that you can use it within\u00a0\nyour latest projects. So then go ahead and click\u00a0\u00a0",
+      "start": 266.82,
+      "duration": 9.33
+    },
+    {
+      "text": "on this link right here. So switch to the full\u00a0\nversion, basically, right here, you can, you know,\u00a0\u00a0",
+      "start": 276.15,
+      "duration": 4.86
+    },
+    {
+      "text": "configure your project metadata. So go ahead and\u00a0\nchange these according to your company or project\u00a0\u00a0",
+      "start": 281.01,
+      "duration": 6.69
+    },
+    {
+      "text": "name. But for this tutorial, I'm going to leave\u00a0\neverything as is apart from the Java version.\u00a0\u00a0",
+      "start": 287.7,
+      "duration": 6.12
+    },
+    {
+      "text": "So I'm going to pick Java 11, because I do have\u00a0\nit installed. But if you don't have Java 11 go\u00a0\u00a0",
+      "start": 293.82,
+      "duration": 5.49
+    },
+    {
+      "text": "ahead and pick Java eight because it will also\u00a0\nwork. Then, if you scroll down, you can see that\u00a0\u00a0",
+      "start": 299.31,
+      "duration": 6.36
+    },
+    {
+      "text": "right here you have a bunch of dependencies. And\u00a0\nthis is why springboard is pretty much one of the\u00a0\u00a0",
+      "start": 305.67,
+      "duration": 6.63
+    },
+    {
+      "text": "best Java frameworks for building applications.\u00a0\nSo they give you a lot of flexibility with these\u00a0\u00a0",
+      "start": 312.3,
+      "duration": 7.35
+    },
+    {
+      "text": "dependencies, which simply means that you can\u00a0\ninstall one of these dependencies and start coding\u00a0\u00a0",
+      "start": 319.65,
+      "duration": 6.72
+    },
+    {
+      "text": "right away instead of you having to configuring\u00a0\nand you know, setting up things. So basically,\u00a0\u00a0",
+      "start": 326.37,
+      "duration": 5.1
+    },
+    {
+      "text": "you just have to install these dependencies,\u00a0\nand then start implementing whatever you want.\u00a0\u00a0",
+      "start": 331.47,
+      "duration": 5.91
+    },
+    {
+      "text": "So you can see that we have a bunch of sections\u00a0\nright here. So web server web applications with\u00a0\u00a0",
+      "start": 337.38,
+      "duration": 7.44
+    },
+    {
+      "text": "spring MVC, and Tomcat at jersey WebSockets,\u00a0\ntemplate engines, security, so they make it very\u00a0\u00a0",
+      "start": 344.82,
+      "duration": 6.96
+    },
+    {
+      "text": "easy for you to configure security within your\u00a0\napplications. So you know, it saves you the hassle\u00a0\u00a0",
+      "start": 351.78,
+      "duration": 5.97
+    },
+    {
+      "text": "of having to implement security the right way.\u00a0\nSo basically, they're doing the difficult job,\u00a0\u00a0",
+      "start": 357.75,
+      "duration": 5.37
+    },
+    {
+      "text": "which is implementing the security, and then\u00a0\ngiving you this nice package that you can just\u00a0\u00a0",
+      "start": 363.12,
+      "duration": 5.04
+    },
+    {
+      "text": "plug in play. And then you have SQL, so my sequel,\u00a0\nh2 JDBC, Postgres flyway for database, migrations,\u00a0\u00a0",
+      "start": 368.16,
+      "duration": 9.78
+    },
+    {
+      "text": "Mongo, and then you can scroll down, you can see\u00a0\nthat they have a lot of great things. So for this\u00a0\u00a0",
+      "start": 377.94,
+      "duration": 6.21
+    },
+    {
+      "text": "video right here, let's go ahead and focus on\u00a0\npicking this dependency right here. So web server\u00a0\u00a0",
+      "start": 384.15,
+      "duration": 7.98
+    },
+    {
+      "text": "web applications with spring receipt and Tomcat.\u00a0\nSo I'm going to take that and then generate a\u00a0\u00a0",
+      "start": 392.13,
+      "duration": 6.18
+    },
+    {
+      "text": "project. So right here, you see that I've got\u00a0\nthis demo zip, which I'm going to open in my\u00a0\u00a0",
+      "start": 398.31,
+      "duration": 5.46
+    },
+    {
+      "text": "desktop. There we go. So now I'm going to click on\u00a0\nthis zip folder. And if I delete the actual zip,\u00a0\u00a0",
+      "start": 403.77,
+      "duration": 12.27
+    },
+    {
+      "text": "you can see that now I have this folder right\u00a0\nhere. So for this video, I'm going to be using\u00a0\u00a0",
+      "start": 416.04,
+      "duration": 5.31
+    },
+    {
+      "text": "intelligence, which is by far the best ID. And if\u00a0\nyou want to learn about intelligence, go ahead and\u00a0\u00a0",
+      "start": 421.35,
+      "duration": 6.57
+    },
+    {
+      "text": "check my video on YouTube, which I show you how to\u00a0\ndownload, install and configure IntelliJ properly.\u00a0\u00a0",
+      "start": 427.92,
+      "duration": 6.63
+    },
+    {
+      "text": "And if you are using NetBeans, or Eclipse, this\u00a0\nwill also work. So inside of IntelliJ. So I\u00a0\u00a0",
+      "start": 434.55,
+      "duration": 8.13
+    },
+    {
+      "text": "actually recommend you to download and install\u00a0\nIntelliJ if you don't have it to follow along,\u00a0\u00a0",
+      "start": 442.68,
+      "duration": 4.47
+    },
+    {
+      "text": "and I'm pretty sure that you're going to learn\u00a0\ngreat things with IntelliJ throughout this video.\u00a0\u00a0",
+      "start": 447.15,
+      "duration": 4.2
+    },
+    {
+      "text": "So what I'm going to do now is pretty much click\u00a0\non open. And then navigate to desktop, and then\u00a0\u00a0",
+      "start": 451.35,
+      "duration": 9.36
+    },
+    {
+      "text": "open up this demo folder, and then open up the\u00a0\nactual POM dot XML. So I'm going to open that up,\u00a0\u00a0",
+      "start": 460.71,
+      "duration": 7.44
+    },
+    {
+      "text": "and then open as project. So I'm going to allow\u00a0\nand just give you a second, Maven is resolving\u00a0\u00a0",
+      "start": 468.15,
+      "duration": 9.69
+    },
+    {
+      "text": "the dependencies for this project. There we go.\u00a0\nSo that's nice and done. So let's go ahead and\u00a0\u00a0",
+      "start": 477.84,
+      "duration": 7.98
+    },
+    {
+      "text": "explore this project. So open up demo. And inside\u00a0\ndemo, you can see they have couple of folders,\u00a0\u00a0",
+      "start": 485.82,
+      "duration": 6.39
+    },
+    {
+      "text": "but the ones that we really care about are\u00a0\nthe palm dot XML. So if I open that up,\u00a0\u00a0",
+      "start": 492.21,
+      "duration": 5.16
+    },
+    {
+      "text": "and see that this is what you saw when configuring\u00a0\nthe project with spring initializer. So you saw\u00a0\u00a0",
+      "start": 497.37,
+      "duration": 8.49
+    },
+    {
+      "text": "the group ID artifact, name, and then version.\u00a0\nSo this is the version right here. And then this\u00a0\u00a0",
+      "start": 505.86,
+      "duration": 9.21
+    },
+    {
+      "text": "is Java 11. Basically, the actual dependency\u00a0\nthat we picked was this one right here. So\u00a0\u00a0",
+      "start": 515.07,
+      "duration": 6.06
+    },
+    {
+      "text": "Spring Boot starter web. And by default Spring\u00a0\nBoot ships with Spring Boot starter tests for\u00a0\u00a0",
+      "start": 521.13,
+      "duration": 7.05
+    },
+    {
+      "text": "writing unit and integration tests. So go ahead\u00a0\nand close this because we don't need it. And open\u00a0\u00a0",
+      "start": 528.18,
+      "duration": 8.89
+    },
+    {
+      "text": "up the source folder. So open up source, and\u00a0\nthen main. And you can see that you have Java,\u00a0\u00a0",
+      "start": 537.07,
+      "duration": 7.47
+    },
+    {
+      "text": "and then inside you should have a class called\u00a0\ndemo application. And inside of this class,\u00a0\u00a0",
+      "start": 544.54,
+      "duration": 8.52
+    },
+    {
+      "text": "you have this public static void Main method.\u00a0\nAnd this is how you pretty much just run your\u00a0\u00a0",
+      "start": 553.06,
+      "duration": 7.59
+    },
+    {
+      "text": "spring application. And if I play so make sure you\u00a0\nplay this. Just give me a second. You should see\u00a0\u00a0",
+      "start": 560.65,
+      "duration": 9.54
+    },
+    {
+      "text": "that I have spring up and running and you can see\u00a0\nthat it says that Tomcat started on port 8080. So\u00a0\u00a0",
+      "start": 570.19,
+      "duration": 9.09
+    },
+    {
+      "text": "right here, we could change this port but this is\u00a0\nthe default port for Tomcat. So I'm going to stop\u00a0\u00a0",
+      "start": 579.28,
+      "duration": 6.27
+    },
+    {
+      "text": "this and you can see that everything is up\u00a0\nand running fine. I'm gonna stop this and then\u00a0\u00a0",
+      "start": 585.55,
+      "duration": 5.79
+    },
+    {
+      "text": "collapse this. And then inside of resources, you\u00a0\nhave static templates and application properties.\u00a0\u00a0",
+      "start": 591.34,
+      "duration": 7.59
+    },
+    {
+      "text": "So start is where all the web resources\u00a0\nlive for web applications. And then you\u00a0\u00a0",
+      "start": 598.93,
+      "duration": 7.83
+    },
+    {
+      "text": "have templates. And this is where you have all the\u00a0\ntemplates for your web application. So usually,\u00a0\u00a0",
+      "start": 606.76,
+      "duration": 6.12
+    },
+    {
+      "text": "you would use something like mustache or ej s. And\u00a0\nthen you have this application that properties.\u00a0\u00a0",
+      "start": 612.88,
+      "duration": 5.58
+    },
+    {
+      "text": "So this is where all the properties for your\u00a0\napplication do live. And the cool thing about\u00a0\u00a0",
+      "start": 618.46,
+      "duration": 5.73
+    },
+    {
+      "text": "properties is that you can define properties for\u00a0\ndifferent environments. So you could have a demo\u00a0\u00a0",
+      "start": 624.19,
+      "duration": 6.09
+    },
+    {
+      "text": "environment, a test environment and a production\u00a0\nenvironment with different values for the actual\u00a0\u00a0",
+      "start": 630.28,
+      "duration": 6.69
+    },
+    {
+      "text": "properties. So it's pretty cool. So I'm going\u00a0\nto cancel out of that. And now that you know\u00a0\u00a0",
+      "start": 636.97,
+      "duration": 6.84
+    },
+    {
+      "text": "the actual structure and make sure that you can\u00a0\nstart the application, you've successfully managed\u00a0\u00a0",
+      "start": 643.81,
+      "duration": 6.96
+    },
+    {
+      "text": "to start a Tomcat server with Spring Boot. So\u00a0\nnow let's go ahead and implement our API with\u00a0\u00a0",
+      "start": 650.77,
+      "duration": 8.1
+    },
+    {
+      "text": "all of those resources, controllers, services,\u00a0\nand defining a database as well. So if I go back\u00a0\u00a0",
+      "start": 658.87,
+      "duration": 9.03
+    },
+    {
+      "text": "to this diagram, so remember that I said we had\u00a0\nthe API layer controller, or controller layer,\u00a0\u00a0",
+      "start": 667.9,
+      "duration": 11.1
+    },
+    {
+      "text": "and then we have service layer for business logic,\u00a0\nand then database for data access. So let's go\u00a0\u00a0",
+      "start": 679.0,
+      "duration": 7.05
+    },
+    {
+      "text": "ahead and start things right here. So we're going\u00a0\nto start right here. And in fact, this I mean, put\u00a0\u00a0",
+      "start": 686.05,
+      "duration": 6.81
+    },
+    {
+      "text": "a dot right here, so you know what we're doing. So\u00a0\nif I remove that, basically, let's put just a.so,\u00a0\u00a0",
+      "start": 692.86,
+      "duration": 8.37
+    },
+    {
+      "text": "we know where we are, with things. So right\u00a0\nhere. And then if I collapse that, so basically,\u00a0\u00a0",
+      "start": 701.23,
+      "duration": 10.47
+    },
+    {
+      "text": "we're going to implement this section first,\u00a0\nand then move our way up. So basically, we're\u00a0\u00a0",
+      "start": 711.7,
+      "duration": 6.54
+    },
+    {
+      "text": "going to implement one step at a time, and then\u00a0\nsee everything working fine, and then implement\u00a0\u00a0",
+      "start": 718.24,
+      "duration": 7.71
+    },
+    {
+      "text": "some other functionality. So let's go ahead and\u00a0\ngo back to IntelliJ. And the first thing that I\u00a0\u00a0",
+      "start": 725.95,
+      "duration": 8.07
+    },
+    {
+      "text": "want you to do is to create a package. So let's\u00a0\ngo ahead and create a package. And right here,\u00a0\u00a0",
+      "start": 734.02,
+      "duration": 8.67
+    },
+    {
+      "text": "simply call it API. So this is where the API\u00a0\nwill live. Go ahead and create a second package,\u00a0\u00a0",
+      "start": 742.69,
+      "duration": 7.8
+    },
+    {
+      "text": "and simply say, model, go ahead and create\u00a0\na third package, call it service, go ahead\u00a0\u00a0",
+      "start": 750.49,
+      "duration": 8.58
+    },
+    {
+      "text": "and create a fifth package or actually a fourth\u00a0\npackage and call it so we need the actual da Oh,\u00a0\u00a0",
+      "start": 759.07,
+      "duration": 8.01
+    },
+    {
+      "text": "and I think this is it. So we have API d o model\u00a0\nand service. And basically these packages are\u00a0\u00a0",
+      "start": 767.08,
+      "duration": 11.67
+    },
+    {
+      "text": "representing this diagram. So if I go back, and\u00a0\nperhaps you haven't seen me, like right clicking,\u00a0\u00a0",
+      "start": 778.75,
+      "duration": 10.41
+    },
+    {
+      "text": "so new, and then a package. So basically, I tend\u00a0\nto use a lot of keyboard shortcuts. And this is\u00a0\u00a0",
+      "start": 789.16,
+      "duration": 6.84
+    },
+    {
+      "text": "how I am productive with IntelliJ. So if I press\u00a0\nCtrl, and then enter, you can see the keyboard\u00a0\u00a0",
+      "start": 796.0,
+      "duration": 7.02
+    },
+    {
+      "text": "shortcut down below. And basically, then that\u00a0\ngives me the ability to create a new package.\u00a0\u00a0",
+      "start": 803.02,
+      "duration": 6.06
+    },
+    {
+      "text": "So the same if I, for example, create a variable.\u00a0\nSo if I say var, and then ELO equals to two. And,\u00a0\u00a0",
+      "start": 809.08,
+      "duration": 13.53
+    },
+    {
+      "text": "and then if I press Command, and then why you can\u00a0\nsee the keyboard down below, right? So I've just\u00a0\u00a0",
+      "start": 822.61,
+      "duration": 7.83
+    },
+    {
+      "text": "deleted that line. So also, let me go ahead and\u00a0\nsay, Okay, so now what we need to do is actually\u00a0\u00a0",
+      "start": 830.44,
+      "duration": 7.08
+    },
+    {
+      "text": "define our model. So what is the actual model for\u00a0\nthis application? So if I go back to this diagram,\u00a0\u00a0",
+      "start": 837.52,
+      "duration": 8.07
+    },
+    {
+      "text": "so let's go ahead and define a model. So I'm going\u00a0\nto copy this stereotype. And you can grab this\u00a0\u00a0",
+      "start": 845.59,
+      "duration": 6.42
+    },
+    {
+      "text": "diagram, you can find the link in the description\u00a0\nbelow where you can download and see exactly,\u00a0\u00a0",
+      "start": 852.01,
+      "duration": 4.86
+    },
+    {
+      "text": "you know, everything that we're doing here. So\u00a0\nbasically, the actual model, so oops, so the model\u00a0\u00a0",
+      "start": 856.87,
+      "duration": 6.78
+    },
+    {
+      "text": "for this tutorial will be a person. And basically\u00a0\na person will have an ID. So when ID. And let's\u00a0\u00a0",
+      "start": 863.65,
+      "duration": 10.17
+    },
+    {
+      "text": "keep things simple and have like, let's say a full\u00a0\nor actually name, just like that. So obviously,\u00a0\u00a0",
+      "start": 873.82,
+      "duration": 7.47
+    },
+    {
+      "text": "you could have more properties. But I want\u00a0\nto keep it simple for you see exactly what's\u00a0\u00a0",
+      "start": 881.29,
+      "duration": 4.59
+    },
+    {
+      "text": "happening. And so things you know, become really\u00a0\nobvious to you. So we have this model right here\u00a0\u00a0",
+      "start": 885.88,
+      "duration": 7.56
+    },
+    {
+      "text": "called person. Let's go ahead and define this\u00a0\nin actual code. So go back to IntelliJ and in\u00a0\u00a0",
+      "start": 893.44,
+      "duration": 6.495
+    },
+    {
+      "text": "side of the model package, go ahead and create\u00a0\na new class and simply call this person. Right,\u00a0\u00a0",
+      "start": 899.935,
+      "duration": 8.385
+    },
+    {
+      "text": "so the kind it's a class, and then press enter.\u00a0\nSo now simply go ahead and say private final, and\u00a0\u00a0",
+      "start": 908.32,
+      "duration": 7.17
+    },
+    {
+      "text": "then the ID will be of type U ID. And simply call\u00a0\nthe Id go ahead and simply save private final,\u00a0\u00a0",
+      "start": 915.49,
+      "duration": 8.76
+    },
+    {
+      "text": "and then string. So this is the actual name. And\u00a0\nthen I'm going to add these two constructors. So\u00a0\u00a0",
+      "start": 924.25,
+      "duration": 7.17
+    },
+    {
+      "text": "you can see I'm using keyboard shortcuts again,\u00a0\nand then the getters. So just like that, and there\u00a0\u00a0",
+      "start": 931.42,
+      "duration": 7.14
+    },
+    {
+      "text": "we go. So now we have a model that we can work\u00a0\nwith. So if I go back, so now we have to define\u00a0\u00a0",
+      "start": 938.56,
+      "duration": 7.86
+    },
+    {
+      "text": "the actual database section right here, right, so\u00a0\nlet's define the actual interface that will allow\u00a0\u00a0",
+      "start": 946.42,
+      "duration": 7.95
+    },
+    {
+      "text": "us to have any implementation for our database. So\u00a0\ninside of the DA, Oh, go ahead and create a class,\u00a0\u00a0",
+      "start": 954.37,
+      "duration": 8.61
+    },
+    {
+      "text": "and then simply save person and then the A Oh,\u00a0\nso instead of like class, change this to an\u00a0\u00a0",
+      "start": 962.98,
+      "duration": 6.96
+    },
+    {
+      "text": "interface. And this is the actual interface where\u00a0\nwe're going to define the operations allowed,\u00a0\u00a0",
+      "start": 969.94,
+      "duration": 6.93
+    },
+    {
+      "text": "or the actual contract for anyone that wishes to\u00a0\nimplement this interface. And the cool thing about\u00a0\u00a0",
+      "start": 976.87,
+      "duration": 7.38
+    },
+    {
+      "text": "it is that we can then use dependency injection\u00a0\nto switch between implementations with just one\u00a0\u00a0",
+      "start": 984.25,
+      "duration": 6.84
+    },
+    {
+      "text": "line of code. So let's go ahead and define our\u00a0\nvery first method. So for our database, we want\u00a0\u00a0",
+      "start": 991.09,
+      "duration": 6.78
+    },
+    {
+      "text": "to insert a person into the actual database. So\u00a0\nwe will simply return an integer. And basically,\u00a0\u00a0",
+      "start": 997.87,
+      "duration": 8.22
+    },
+    {
+      "text": "we're going to mock a database using like a\u00a0\nlist. And basically, we will return zero or one\u00a0\u00a0",
+      "start": 1006.09,
+      "duration": 5.85
+    },
+    {
+      "text": "depending whether the actual data is persisted to\u00a0\nthe actual database. So let's simply go ahead and\u00a0\u00a0",
+      "start": 1011.94,
+      "duration": 8.34
+    },
+    {
+      "text": "say insert, and then person. And this will take\u00a0\na user ID, which is the actual ID, and then a\u00a0\u00a0",
+      "start": 1020.28,
+      "duration": 10.32
+    },
+    {
+      "text": "person just like that, and that with semicolon.\u00a0\nNow, let's also go ahead and create a default\u00a0\u00a0",
+      "start": 1030.6,
+      "duration": 7.68
+    },
+    {
+      "text": "method. And basically, this will be the same\u00a0\nthing, or actually sorry, this will be integer.\u00a0\u00a0",
+      "start": 1038.28,
+      "duration": 6.63
+    },
+    {
+      "text": "So it will be the same thing. And let's simply\u00a0\ncall this ad and then person. And right here,\u00a0\u00a0",
+      "start": 1044.91,
+      "duration": 7.83
+    },
+    {
+      "text": "we will simply take person, right. And what this\u00a0\nallows us to do is to actually generate the you\u00a0\u00a0",
+      "start": 1052.74,
+      "duration": 7.68
+    },
+    {
+      "text": "IDs, ourself, or the actual ID, so you would, and\u00a0\nthen let's call the ID equals two, and then UAT,\u00a0\u00a0",
+      "start": 1060.42,
+      "duration": 8.0
+    },
+    {
+      "text": "dot and then run the mu ID, and then simply say,\u00a0\nreturn. And then insert person passing the ID, and\u00a0\u00a0",
+      "start": 1068.42,
+      "duration": 9.87
+    },
+    {
+      "text": "then the actual person. Yep. So basically, we have\u00a0\ntwo methods, one that allows us to insert a person\u00a0\u00a0",
+      "start": 1078.29,
+      "duration": 8.1
+    },
+    {
+      "text": "with a given ID, and the other one without an ID.\u00a0\nAnd the ID is simply randomly generated. Now let's\u00a0\u00a0",
+      "start": 1086.39,
+      "duration": 8.52
+    },
+    {
+      "text": "go ahead and create a class that will implement\u00a0\nthis interface. So open up the DA o package,\u00a0\u00a0",
+      "start": 1094.91,
+      "duration": 7.41
+    },
+    {
+      "text": "and then simply create a class and call it person\u00a0\nand call it fake. And then person data, access,\u00a0\u00a0",
+      "start": 1102.32,
+      "duration": 10.62
+    },
+    {
+      "text": "and then service. And then this guy implements\u00a0\nand then person, da, oh, just like that, and then\u00a0\u00a0",
+      "start": 1112.94,
+      "duration": 9.33
+    },
+    {
+      "text": "implement the methods. And we need to implement\u00a0\ninsert person, right. So right here, let's go\u00a0\u00a0",
+      "start": 1122.27,
+      "duration": 9.93
+    },
+    {
+      "text": "ahead and define our list. So private, and then\u00a0\nstatic. And then and then list. And this will be a\u00a0\u00a0",
+      "start": 1132.2,
+      "duration": 9.78
+    },
+    {
+      "text": "list of person, simply quality b equals to a new,\u00a0\nand then array list just like that. Or, in fact,\u00a0\u00a0",
+      "start": 1141.98,
+      "duration": 11.13
+    },
+    {
+      "text": "we could even initialize this inside of a static\u00a0\nclock, if we wanted. So now to insert a person,\u00a0\u00a0",
+      "start": 1153.11,
+      "duration": 7.83
+    },
+    {
+      "text": "all we have to do is simply add to this database\u00a0\nright here. So for the sake of this, simply go\u00a0\u00a0",
+      "start": 1160.94,
+      "duration": 8.73
+    },
+    {
+      "text": "ahead and say dB, dot and then add, and then new\u00a0\nand then person and simply take the actual ID,\u00a0\u00a0",
+      "start": 1169.67,
+      "duration": 8.58
+    },
+    {
+      "text": "and then simply say person, dot and then get name.\u00a0\nRight. So And finally, let's simply go ahead and\u00a0\u00a0",
+      "start": 1178.25,
+      "duration": 7.68
+    },
+    {
+      "text": "return one. So we know that it always works. So\u00a0\nthe insertion always works. So now let's go ahead\u00a0\u00a0",
+      "start": 1185.93,
+      "duration": 7.74
+    },
+    {
+      "text": "and actually define the actual service. So inside\u00a0\nof the service package, go ahead and create a new\u00a0\u00a0",
+      "start": 1193.67,
+      "duration": 5.88
+    },
+    {
+      "text": "class. And then simply call it person and then\u00a0\nservice. And right here inside of this class,\u00a0\u00a0",
+      "start": 1199.55,
+      "duration": 6.87
+    },
+    {
+      "text": "let's see if we have a method to insert a new\u00a0\nperson. So simply go ahead and say public,\u00a0\u00a0",
+      "start": 1206.42,
+      "duration": 6.93
+    },
+    {
+      "text": "and then int, and then and and then person. And\u00a0\nbasically, this will take a person. And what we\u00a0\u00a0",
+      "start": 1213.35,
+      "duration": 9.72
+    },
+    {
+      "text": "want to do is simply say return. And right here,\u00a0\nwe need to actually get a reference of the actual\u00a0\u00a0",
+      "start": 1223.07,
+      "duration": 8.16
+    },
+    {
+      "text": "person, da Oh, so let's go ahead and simply say,\u00a0\nprivate, and then final, and then person, da, oh,\u00a0\u00a0",
+      "start": 1231.23,
+      "duration": 7.74
+    },
+    {
+      "text": "and make sure that you get the actual interface\u00a0\nand not the concrete class. So don't get the\u00a0\u00a0",
+      "start": 1238.97,
+      "duration": 5.91
+    },
+    {
+      "text": "actual fake person data access service, because\u00a0\nI want to show exactly how to use dependency\u00a0\u00a0",
+      "start": 1244.88,
+      "duration": 6.03
+    },
+    {
+      "text": "injection. So then what we need to do is added to\u00a0\nthe constructor. And now we can simply say person,\u00a0\u00a0",
+      "start": 1250.91,
+      "duration": 7.11
+    },
+    {
+      "text": "da, O dot, and then insert, and then person. So\u00a0\nremember, we had two methods. And if I go back\u00a0\u00a0",
+      "start": 1258.02,
+      "duration": 7.95
+    },
+    {
+      "text": "to my interface, so person to you, oh, and in\u00a0\nfact, I need to call this the same. So let's be\u00a0\u00a0",
+      "start": 1265.97,
+      "duration": 7.11
+    },
+    {
+      "text": "consistent. So person, so insert person, actually.\u00a0\nSo now you can see that the error went away. So\u00a0\u00a0",
+      "start": 1273.08,
+      "duration": 5.28
+    },
+    {
+      "text": "basically, we have the option of providing the ID\u00a0\nor not. So in this case, let's go ahead and have\u00a0\u00a0",
+      "start": 1278.36,
+      "duration": 6.54
+    },
+    {
+      "text": "it, you know, randomly generated, because we don't\u00a0\ncare. But if you need to generate the ID yourself,\u00a0\u00a0",
+      "start": 1284.9,
+      "duration": 6.54
+    },
+    {
+      "text": "you know that you can do it. So now that we have\u00a0\nthe service done, let's go ahead and implement\u00a0\u00a0",
+      "start": 1291.44,
+      "duration": 6.24
+    },
+    {
+      "text": "the actual API. So inside of the API package, go\u00a0\nahead and create class, and simply call it person.\u00a0\u00a0",
+      "start": 1297.68,
+      "duration": 7.32
+    },
+    {
+      "text": "And then resource. Or actually, let's go ahead and\u00a0\nsave controller. So in Spring Boot world, we tend\u00a0\u00a0",
+      "start": 1305.0,
+      "duration": 7.23
+    },
+    {
+      "text": "to name these as controllers. So and then simply\u00a0\nsay, OK, and then let's go ahead and also have\u00a0\u00a0",
+      "start": 1312.23,
+      "duration": 7.95
+    },
+    {
+      "text": "a reference to the actual service. So private,\u00a0\nfinal, and then person service. And then right\u00a0\u00a0",
+      "start": 1320.18,
+      "duration": 8.4
+    },
+    {
+      "text": "here, we need to add this to the constructor. And\u00a0\nthen let's simply go ahead and have a method that\u00a0\u00a0",
+      "start": 1328.58,
+      "duration": 6.54
+    },
+    {
+      "text": "adds a person, so public, and then simply say,\u00a0\nvoid, so we don't want to return an integer in\u00a0\u00a0",
+      "start": 1335.12,
+      "duration": 6.87
+    },
+    {
+      "text": "this case. So we want to, so we want to return\u00a0\na status code of 200. Or if anything fails,\u00a0\u00a0",
+      "start": 1341.99,
+      "duration": 6.54
+    },
+    {
+      "text": "we can pretty much throw an exception. So or\u00a0\nyou could also have your custom exceptions,\u00a0\u00a0",
+      "start": 1348.53,
+      "duration": 5.67
+    },
+    {
+      "text": "if you wish. So let's go ahead and simply say add,\u00a0\nand then person. And this will take a person, so a\u00a0\u00a0",
+      "start": 1354.2,
+      "duration": 8.01
+    },
+    {
+      "text": "person just like that. And then what we need to do\u00a0\nis actually say person service, dot and then add\u00a0\u00a0",
+      "start": 1362.21,
+      "duration": 7.8
+    },
+    {
+      "text": "person, just like that. So up to this point, we\u00a0\nsimply have normal Java classes. And to be honest,\u00a0\u00a0",
+      "start": 1370.01,
+      "duration": 8.94
+    },
+    {
+      "text": "we're not even using spring framework at this\u00a0\npoint. So let's go ahead and configure everything\u00a0\u00a0",
+      "start": 1378.95,
+      "duration": 6.06
+    },
+    {
+      "text": "to start using spring framework. So let's go ahead\u00a0\nand open up the actual da Oh, so fake person data\u00a0\u00a0",
+      "start": 1385.01,
+      "duration": 10.08
+    },
+    {
+      "text": "access service. And you'll see right here inside\u00a0\nof the actual service, we have a reference to it.\u00a0\u00a0",
+      "start": 1395.09,
+      "duration": 6.87
+    },
+    {
+      "text": "So person, da O. And basically, we are trying to\u00a0\nuse dependency injection. So if I was to run this,\u00a0\u00a0",
+      "start": 1401.96,
+      "duration": 7.02
+    },
+    {
+      "text": "this would wouldn't work because this person\u00a0\ndeal is not instantiated. And you know,\u00a0\u00a0",
+      "start": 1408.98,
+      "duration": 8.97
+    },
+    {
+      "text": "there's no way for this constructor to know about\u00a0\nit, right. So this is where we use annotations to\u00a0\u00a0",
+      "start": 1417.95,
+      "duration": 7.29
+    },
+    {
+      "text": "instantiate beans. So open up the fake person\u00a0\ndata access service. And the way that we tell\u00a0\u00a0",
+      "start": 1425.24,
+      "duration": 8.52
+    },
+    {
+      "text": "spring that this class needs to be established,\u00a0\ncreated as a beam so that we can inject it\u00a0\u00a0",
+      "start": 1433.76,
+      "duration": 6.57
+    },
+    {
+      "text": "in all the classes is simply by saying act and\u00a0\nthen repository. Right. So you could also say add,\u00a0\u00a0",
+      "start": 1440.33,
+      "duration": 7.59
+    },
+    {
+      "text": "and then component. So this is the exact same\u00a0\nthing. But repository makes it obvious that this\u00a0\u00a0",
+      "start": 1447.92,
+      "duration": 6.48
+    },
+    {
+      "text": "class is served as a repository. Right. So now\u00a0\nthat we have a repository, let's go ahead and\u00a0\u00a0",
+      "start": 1454.4,
+      "duration": 7.57
+    },
+    {
+      "text": "configure the actual service. So for service,\u00a0\nyou might take a guess. So this will be add and\u00a0\u00a0",
+      "start": 1461.97,
+      "duration": 5.49
+    },
+    {
+      "text": "then service. Right. And you could also use a lead\u00a0\ncomponent if you wish. But I usually prefer to be,\u00a0\u00a0",
+      "start": 1467.46,
+      "duration": 7.08
+    },
+    {
+      "text": "you know, specific. So anyone looking up my code,\u00a0\nknow exactly that this is a service. So now that\u00a0\u00a0",
+      "start": 1474.54,
+      "duration": 8.88
+    },
+    {
+      "text": "we pretty much annotated the actual data access\u00a0\nservice, and right here we are injecting right\u00a0\u00a0",
+      "start": 1483.42,
+      "duration": 8.37
+    },
+    {
+      "text": "so we are injecting into the actual constructor.\u00a0\nSo the way that we inject is simply saying add and\u00a0\u00a0",
+      "start": 1491.79,
+      "duration": 7.29
+    },
+    {
+      "text": "then auto wired. So basically, we are auto wiring\u00a0\ninto this interface, right. So now, because we can\u00a0\u00a0",
+      "start": 1499.08,
+      "duration": 10.71
+    },
+    {
+      "text": "have multiple implementations of this interface\u00a0\nright here, we must have a way to distinguish\u00a0\u00a0",
+      "start": 1509.79,
+      "duration": 5.88
+    },
+    {
+      "text": "between them, right. And this is when use at\u00a0\nand then qualifier, right? So add qualifier.\u00a0\u00a0",
+      "start": 1515.67,
+      "duration": 7.05
+    },
+    {
+      "text": "And then right here, you can give it a name, so\u00a0\nfake and then da O. And basically, I need to go\u00a0\u00a0",
+      "start": 1522.72,
+      "duration": 7.32
+    },
+    {
+      "text": "back to my fake person that access service. And\u00a0\nthen right here, I'm going to name this as fake.\u00a0\u00a0",
+      "start": 1530.04,
+      "duration": 5.97
+    },
+    {
+      "text": "And then da O. And what this allows me to do is\u00a0\nto have multiple implementations. And basically,\u00a0\u00a0",
+      "start": 1536.01,
+      "duration": 8.19
+    },
+    {
+      "text": "all I need to do is for example, if I have, for\u00a0\nexample, a Postgres or a MongoDB implementation,\u00a0\u00a0",
+      "start": 1544.2,
+      "duration": 6.57
+    },
+    {
+      "text": "I simply say Mongo, just like that, and then\u00a0\nI don't have to change anything. So let's go\u00a0\u00a0",
+      "start": 1550.77,
+      "duration": 7.29
+    },
+    {
+      "text": "ahead and use the fake da Oh, and now this is why\u00a0\nit's correctly. So finally, let's go ahead and\u00a0\u00a0",
+      "start": 1558.06,
+      "duration": 7.86
+    },
+    {
+      "text": "open up the actual API package. And then personal\u00a0\ncontroller. Let's also go ahead and simply say,\u00a0\u00a0",
+      "start": 1565.92,
+      "duration": 6.39
+    },
+    {
+      "text": "at an auto wired, basically, springboard injects\u00a0\nthe actual service into this constructor. And\u00a0\u00a0",
+      "start": 1572.31,
+      "duration": 7.92
+    },
+    {
+      "text": "if you want to learn more about dependency\u00a0\ninjection, go ahead and check my channel,\u00a0\u00a0",
+      "start": 1580.23,
+      "duration": 3.69
+    },
+    {
+      "text": "I made a video specific on dependency injection,\u00a0\nand why it's important for you to know about it.\u00a0\u00a0",
+      "start": 1583.92,
+      "duration": 6.51
+    },
+    {
+      "text": "So now, remember that I said that this class right\u00a0\nhere, so the API, if I go back to our diagram,\u00a0\u00a0",
+      "start": 1590.43,
+      "duration": 8.22
+    },
+    {
+      "text": "is this one right here. And right here, we\u00a0\ncan specify HTTP methods. So get post, delete,\u00a0\u00a0",
+      "start": 1598.65,
+      "duration": 8.31
+    },
+    {
+      "text": "and put. So these clients right here, right, so\u00a0\nthey have to issue some requests to our back end.\u00a0\u00a0",
+      "start": 1606.96,
+      "duration": 8.55
+    },
+    {
+      "text": "So right now, there is no code that tells that\u00a0\nthis method right here will be served as a post\u00a0\u00a0",
+      "start": 1615.51,
+      "duration": 8.4
+    },
+    {
+      "text": "or put or get or delete. And also, this class is\u00a0\nnot available as a rest controller. So to do that,\u00a0\u00a0",
+      "start": 1623.91,
+      "duration": 9.54
+    },
+    {
+      "text": "we need to use a special annotation and simply\u00a0\nsay, add, and then rest controller, right. So\u00a0\u00a0",
+      "start": 1633.45,
+      "duration": 6.03
+    },
+    {
+      "text": "this is a rest controller class, that we can have\u00a0\nsome methods, and then expose some endpoints that\u00a0\u00a0",
+      "start": 1639.48,
+      "duration": 6.3
+    },
+    {
+      "text": "clients can consume. So in our case, what we\u00a0\nwant to do is have this method right here to\u00a0\u00a0",
+      "start": 1645.78,
+      "duration": 9.24
+    },
+    {
+      "text": "be served as a POST request. So basically gets is\u00a0\nfor retrieving data from your server posts is to\u00a0\u00a0",
+      "start": 1655.02,
+      "duration": 10.05
+    },
+    {
+      "text": "adding a resource to your server, put modifying,\u00a0\nand then delete for deleting a resource,\u00a0\u00a0",
+      "start": 1665.07,
+      "duration": 6.66
+    },
+    {
+      "text": "a resource from your server. So to tell spring\u00a0\nthat this method will be used as a POST request,\u00a0\u00a0",
+      "start": 1671.73,
+      "duration": 9.48
+    },
+    {
+      "text": "we'll simply use the annotation at and then post\u00a0\nand then mapping. And this is all we have to do\u00a0\u00a0",
+      "start": 1681.21,
+      "duration": 7.59
+    },
+    {
+      "text": "now. So obviously, we want to add a person from my\u00a0\nclient, right? So go ahead and download postman.\u00a0\u00a0",
+      "start": 1688.8,
+      "duration": 11.4
+    },
+    {
+      "text": "So postman allows you to pretty much just serve\u00a0\nas a client, because we don't have, for example,\u00a0\u00a0",
+      "start": 1700.2,
+      "duration": 6.09
+    },
+    {
+      "text": "a react application or an Android app, or you\u00a0\nknow, you we don't have any, any any client,\u00a0\u00a0",
+      "start": 1706.29,
+      "duration": 6.93
+    },
+    {
+      "text": "right. So we can use postman as our client, right.\u00a0\nSo go ahead and download postman, it's an amazing\u00a0\u00a0",
+      "start": 1713.22,
+      "duration": 8.85
+    },
+    {
+      "text": "client. And what we need to do is actually send a\u00a0\nperson to our server. So before we do that, so let\u00a0\u00a0",
+      "start": 1722.07,
+      "duration": 9.54
+    },
+    {
+      "text": "me actually clear everything here. And basically,\u00a0\ngo ahead and say post, and then this will be local\u00a0\u00a0",
+      "start": 1731.61,
+      "duration": 8.52
+    },
+    {
+      "text": "host, column, and then AD AD. And then for slash,\u00a0\nand then simply say API, forward slash, and then\u00a0\u00a0",
+      "start": 1740.13,
+      "duration": 8.37
+    },
+    {
+      "text": "v1, and then person, right. So after you define\u00a0\nthe actual endpoint, go ahead to the actual body,\u00a0\u00a0",
+      "start": 1748.5,
+      "duration": 9.24
+    },
+    {
+      "text": "and then simply say raw, and then instead of text,\u00a0\ngo ahead and send a JSON. So we want to send a\u00a0\u00a0",
+      "start": 1757.74,
+      "duration": 9.27
+    },
+    {
+      "text": "JSON payload to the actual server. And remember,\u00a0\nwe have name, and let's say that this is James\u00a0\u00a0",
+      "start": 1767.01,
+      "duration": 7.71
+    },
+    {
+      "text": "and then bond. So basically, we want to send James\u00a0\nBond to the server. So in order for us to do that,\u00a0\u00a0",
+      "start": 1774.72,
+      "duration": 7.71
+    },
+    {
+      "text": "we have to do few things. One is we have to define\u00a0\nthese properties in our pojo so that when we send\u00a0\u00a0",
+      "start": 1782.43,
+      "duration": 9.63
+    },
+    {
+      "text": "this JSON spring knows to take this property and\u00a0\nthen convert that into a jar. Have a class, right.\u00a0\u00a0",
+      "start": 1792.06,
+      "duration": 9.33
+    },
+    {
+      "text": "So in order for us to do that, what we need to do\u00a0\nis open up person. So inside of the model package,\u00a0\u00a0",
+      "start": 1801.39,
+      "duration": 6.45
+    },
+    {
+      "text": "open a person. And then you'll see right here in\u00a0\nthe constructor, let's go ahead and define some\u00a0\u00a0",
+      "start": 1807.84,
+      "duration": 7.14
+    },
+    {
+      "text": "properties. So JSON property, and this will be\u00a0\nthe ID. And then right here, so if I put this on\u00a0\u00a0",
+      "start": 1814.98,
+      "duration": 8.31
+    },
+    {
+      "text": "your line art, and then Jason property, and this\u00a0\nwill be the actual name, right? So you could also\u00a0\u00a0",
+      "start": 1823.29,
+      "duration": 7.35
+    },
+    {
+      "text": "define more properties. But as I said, Let's keep\u00a0\nthis simple so that you understand exactly what's\u00a0\u00a0",
+      "start": 1830.64,
+      "duration": 6.39
+    },
+    {
+      "text": "going on. So if I open a postman again. So right\u00a0\nhere, you see that name. So this name right here\u00a0\u00a0",
+      "start": 1837.03,
+      "duration": 9.09
+    },
+    {
+      "text": "matches the property that we have in our class\u00a0\nperson. And if we wanted to send the ID, so we\u00a0\u00a0",
+      "start": 1846.12,
+      "duration": 8.13
+    },
+    {
+      "text": "would simply say ID and then pass, you know an\u00a0\nID, but we are generating the ID from the server,\u00a0\u00a0",
+      "start": 1854.25,
+      "duration": 9.32
+    },
+    {
+      "text": "therefore, we don't need to send it. Now what I\u00a0\nneed to do is actually tell that we are receiving\u00a0\u00a0",
+      "start": 1863.57,
+      "duration": 9.36
+    },
+    {
+      "text": "this JSON payload from the actual body. So inside\u00a0\nof person controller, go ahead, and you see right\u00a0\u00a0",
+      "start": 1872.93,
+      "duration": 9.36
+    },
+    {
+      "text": "here where you add a person. So right here, simply\u00a0\nannotate this with ADD, and then request. And then\u00a0\u00a0",
+      "start": 1882.29,
+      "duration": 8.61
+    },
+    {
+      "text": "body, right. So we are simply saying that we\u00a0\nwant to take the request body, and then shovel\u00a0\u00a0",
+      "start": 1890.9,
+      "duration": 6.9
+    },
+    {
+      "text": "that inside of this person. And then because we\u00a0\nhave, so right here, so because we have these,\u00a0\u00a0",
+      "start": 1897.8,
+      "duration": 7.26
+    },
+    {
+      "text": "this property right here, we will simply turn\u00a0\nthis JSON object into a person. That's what\u00a0\u00a0",
+      "start": 1905.06,
+      "duration": 7.08
+    },
+    {
+      "text": "we're saying. And the final thing that we have\u00a0\nto do is actually define this path right here,\u00a0\u00a0",
+      "start": 1912.14,
+      "duration": 4.95
+    },
+    {
+      "text": "right? So right here before rest controller simply\u00a0\nsay at and then request. And then mapping. And the\u00a0\u00a0",
+      "start": 1917.09,
+      "duration": 12.15
+    },
+    {
+      "text": "actual mapping will be API, v1, and then person.\u00a0\nSo this is all you need to do in order to create\u00a0\u00a0",
+      "start": 1929.24,
+      "duration": 8.01
+    },
+    {
+      "text": "your very first endpoint with Spring Boot. Now,\u00a0\nwhat we need to do is actually test it. So let's\u00a0\u00a0",
+      "start": 1937.25,
+      "duration": 6.69
+    },
+    {
+      "text": "go ahead and simply play the application. So as\u00a0\nyou can see, Tomcat started on port 8080. Now,\u00a0\u00a0",
+      "start": 1943.94,
+      "duration": 11.16
+    },
+    {
+      "text": "if I open up postman, and then simply send this\u00a0\nrequest right here, you can see that we have a\u00a0\u00a0",
+      "start": 1955.1,
+      "duration": 11.73
+    },
+    {
+      "text": "200 status code. And this means that the request\u00a0\nwent through fine. Now, obviously, we don't have a\u00a0\u00a0",
+      "start": 1966.83,
+      "duration": 9.15
+    },
+    {
+      "text": "way of testing this, right, because we don't have\u00a0\nan endpoint to retrieve people from our database.\u00a0\u00a0",
+      "start": 1975.98,
+      "duration": 7.14
+    },
+    {
+      "text": "So let's go ahead and define the functionality\u00a0\nto get people from our database. So let me go\u00a0\u00a0",
+      "start": 1983.12,
+      "duration": 7.72
+    },
+    {
+      "text": "ahead and open up the IntelliJ. And if I collapse\u00a0\nthat, so go ahead and open up the person da Oh,\u00a0\u00a0",
+      "start": 1990.84,
+      "duration": 8.07
+    },
+    {
+      "text": "and let's go ahead and say that this will return\u00a0\na list of person and say, select all people. And\u00a0\u00a0",
+      "start": 1998.91,
+      "duration": 10.92
+    },
+    {
+      "text": "then let's go ahead and open up the person data\u00a0\naccess service. So we need to implement that. And\u00a0\u00a0",
+      "start": 2009.83,
+      "duration": 8.67
+    },
+    {
+      "text": "then right here, what we need to do is very simple\u00a0\nwithin the actual database, and open up service.\u00a0\u00a0",
+      "start": 2018.5,
+      "duration": 7.56
+    },
+    {
+      "text": "So right here, simply create a method public. And\u00a0\nthen list of person, get, and then all people and\u00a0\u00a0",
+      "start": 2026.06,
+      "duration": 15.99
+    },
+    {
+      "text": "then this will return person, the Oh, don't and\u00a0\nthen select all people. So now we need to define\u00a0\u00a0",
+      "start": 2042.05,
+      "duration": 9.33
+    },
+    {
+      "text": "the actual resource or the actual method that will\u00a0\nserve as the get request. So simply say public,\u00a0\u00a0",
+      "start": 2051.38,
+      "duration": 8.58
+    },
+    {
+      "text": "and then a list of and then person and then get\u00a0\nall people and then what we're going to return\u00a0\u00a0",
+      "start": 2059.96,
+      "duration": 12.33
+    },
+    {
+      "text": "is the actual person service dot and then get\u00a0\nOh people, right. So now we need to tell that\u00a0\u00a0",
+      "start": 2072.29,
+      "duration": 8.43
+    },
+    {
+      "text": "this method will be served as a get request.\u00a0\nAnd the way that you do it is simply by saying\u00a0\u00a0",
+      "start": 2080.72,
+      "duration": 6.06
+    },
+    {
+      "text": "add and then get and then mapping. So you see\u00a0\nthat everything has the same pattern at the post\u00a0\u00a0",
+      "start": 2086.78,
+      "duration": 7.38
+    },
+    {
+      "text": "mapping at getting mapping. Now, let me go ahead\u00a0\nand pretty much just restart the server There we\u00a0\u00a0",
+      "start": 2094.16,
+      "duration": 11.67
+    },
+    {
+      "text": "go. So the actual server started on port 8080. So\u00a0\nopen up postman. And then let's actually try and\u00a0\u00a0",
+      "start": 2105.83,
+      "duration": 11.49
+    },
+    {
+      "text": "send the actual same request. So we're going to\u00a0\nsend James Bond can see that worked. And now let's\u00a0\u00a0",
+      "start": 2117.32,
+      "duration": 8.94
+    },
+    {
+      "text": "go ahead and try and perform a get request to our\u00a0\nserver. So the exact same URL, send, and there we\u00a0\u00a0",
+      "start": 2126.26,
+      "duration": 8.64
+    },
+    {
+      "text": "go. So you can see that we have an array with one\u00a0\nperson that comes from our database. So this is\u00a0\u00a0",
+      "start": 2134.9,
+      "duration": 6.42
+    },
+    {
+      "text": "awesome. Now let's go ahead and perform a nother\u00a0\npost. So so right here, so change this to Nelson,\u00a0\u00a0",
+      "start": 2141.32,
+      "duration": 8.88
+    },
+    {
+      "text": "and then Mandela, you can change this to whatever\u00a0\nname you want to be honest, I'm going to send that\u00a0\u00a0",
+      "start": 2150.2,
+      "duration": 6.33
+    },
+    {
+      "text": "you can see that it's 200. And then simply change\u00a0\nthis to Anna, and then Jones, send. And now if I\u00a0\u00a0",
+      "start": 2156.53,
+      "duration": 10.95
+    },
+    {
+      "text": "perform a get request to our server, you can see\u00a0\nthat we have three people. So James Bond, Nelson,\u00a0\u00a0",
+      "start": 2167.48,
+      "duration": 8.64
+    },
+    {
+      "text": "and Anna Jones. So as you see, springboard is\u00a0\njust incredible. It's super fun. And as you saw,\u00a0\u00a0",
+      "start": 2176.12,
+      "duration": 9.03
+    },
+    {
+      "text": "like, it didn't take us long to implement this\u00a0\nfunctionality, right, we're just using annotations\u00a0\u00a0",
+      "start": 2185.15,
+      "duration": 5.58
+    },
+    {
+      "text": "to drive our implementation, which is awesome.\u00a0\nAnd we can pretty much deliver results very fast,\u00a0\u00a0",
+      "start": 2190.73,
+      "duration": 7.44
+    },
+    {
+      "text": "using Spring Boot. Now, let's go ahead\u00a0\nand implement the other two HTTP methods,\u00a0\u00a0",
+      "start": 2198.17,
+      "duration": 6.09
+    },
+    {
+      "text": "the ability to update a person, as well as\u00a0\ndeleting a person. So open up IntelliJ. If\u00a0\u00a0",
+      "start": 2204.26,
+      "duration": 7.83
+    },
+    {
+      "text": "I collapse this, and then open up the actual\u00a0\nda Oh, and let's define the actual interface,\u00a0\u00a0",
+      "start": 2212.09,
+      "duration": 6.69
+    },
+    {
+      "text": "or actual method. So right here, simply say int,\u00a0\nand delete, and then person by ID. And right here,\u00a0\u00a0",
+      "start": 2218.78,
+      "duration": 9.93
+    },
+    {
+      "text": "we need to pass the actual ID, so you ID and then\u00a0\nID. And let's also define a couple of things. So\u00a0\u00a0",
+      "start": 2228.71,
+      "duration": 7.23
+    },
+    {
+      "text": "let's also define that we want to update a person.\u00a0\nSo this will return an integer, and then simply\u00a0\u00a0",
+      "start": 2235.94,
+      "duration": 6.99
+    },
+    {
+      "text": "say, update. And then person by ID. So right\u00a0\nhere, we're going to pass the actual ID and the\u00a0\u00a0",
+      "start": 2242.93,
+      "duration": 11.79
+    },
+    {
+      "text": "actual new person that we want to update, right,\u00a0\nso person. And also, let's define one more method.\u00a0\u00a0",
+      "start": 2254.72,
+      "duration": 8.94
+    },
+    {
+      "text": "And this will be an optional of and then person.\u00a0\nAnd then simply say, select person by and then ID,\u00a0\u00a0",
+      "start": 2263.66,
+      "duration": 11.55
+    },
+    {
+      "text": "and then simply pass the actual ID inside. And\u00a0\nthere we go. So now let's go ahead and open up\u00a0\u00a0",
+      "start": 2275.21,
+      "duration": 7.83
+    },
+    {
+      "text": "the fake person data access service. And we have\u00a0\nto implement all of those methods. So I'm pressing\u00a0\u00a0",
+      "start": 2283.04,
+      "duration": 5.73
+    },
+    {
+      "text": "Alt, and then enter, and then implement methods.\u00a0\nAnd you can see that we have these two methods\u00a0\u00a0",
+      "start": 2288.77,
+      "duration": 6.0
+    },
+    {
+      "text": "that we need to implement. Okay, and error is\u00a0\ngone. So in fact, let's go ahead and implement,\u00a0\u00a0",
+      "start": 2294.77,
+      "duration": 6.6
+    },
+    {
+      "text": "select the person by the first. So to implement\u00a0\nthis method, what we need to do is actually search\u00a0\u00a0",
+      "start": 2301.37,
+      "duration": 7.89
+    },
+    {
+      "text": "within our database and see whether we have a\u00a0\nperson with the given ID so this one right here,\u00a0\u00a0",
+      "start": 2309.26,
+      "duration": 6.6
+    },
+    {
+      "text": "so the way we do it is simply by streaming our\u00a0\ndatabase. So let's go ahead and use Java streams,\u00a0\u00a0",
+      "start": 2315.86,
+      "duration": 6.3
+    },
+    {
+      "text": "dot and then stream. And if you want to learn\u00a0\nmore about streams, go ahead and check my video\u00a0\u00a0",
+      "start": 2322.16,
+      "duration": 6.24
+    },
+    {
+      "text": "on Java streams where I cover this. So let's\u00a0\ngo ahead and simply say filter. And right here,\u00a0\u00a0",
+      "start": 2328.4,
+      "duration": 7.74
+    },
+    {
+      "text": "we get a person. And then let's simply say that\u00a0\nperson dot and then get ID dot equals to ID,\u00a0\u00a0",
+      "start": 2336.14,
+      "duration": 8.37
+    },
+    {
+      "text": "right. And then what we want is dot and then\u00a0\nfind, and then first. And there we go. So now\u00a0\u00a0",
+      "start": 2344.51,
+      "duration": 9.48
+    },
+    {
+      "text": "let's go ahead and open up the actual service,\u00a0\nand then simply implement the same method here,\u00a0\u00a0",
+      "start": 2353.99,
+      "duration": 6.06
+    },
+    {
+      "text": "so public, and then this will be an optional, and\u00a0\nthen person, and then get person by ID, and then\u00a0\u00a0",
+      "start": 2360.05,
+      "duration": 12.55
+    },
+    {
+      "text": "simply pass the actual ID. And you can see that\u00a0\nit's almost the same thing that we're doing right\u00a0\u00a0",
+      "start": 2372.6,
+      "duration": 6.54
+    },
+    {
+      "text": "here return and then person do dot and then get\u00a0\nor actually select person by ID, and then pass\u00a0\u00a0",
+      "start": 2379.14,
+      "duration": 10.62
+    },
+    {
+      "text": "the ID and then open up the controller. So person\u00a0\ncontroller, and this will be a get so basically\u00a0\u00a0",
+      "start": 2389.76,
+      "duration": 10.05
+    },
+    {
+      "text": "We went to public. So this will be person and then\u00a0\nget in then person by ID. And then we're going to\u00a0\u00a0",
+      "start": 2399.81,
+      "duration": 11.4
+    },
+    {
+      "text": "pass the ID, and I'm going to show you exactly how\u00a0\ndo we get that. So Id, and then what we want to do\u00a0\u00a0",
+      "start": 2411.21,
+      "duration": 6.36
+    },
+    {
+      "text": "is simply say return. And then person service dot\u00a0\nget person by ID, lowercase ID, and then.or. Else,\u00a0\u00a0",
+      "start": 2417.57,
+      "duration": 11.43
+    },
+    {
+      "text": "and then no. So right here, you could actually\u00a0\nhave a custom message or a custom exception,\u00a0\u00a0",
+      "start": 2429.0,
+      "duration": 7.92
+    },
+    {
+      "text": "or a custom code thrown to the actual client. So\u00a0\nfor example, a 404, with a message saying, user\u00a0\u00a0",
+      "start": 2436.92,
+      "duration": 7.44
+    },
+    {
+      "text": "not found, but for this video, let's go ahead and\u00a0\nkeep it simple and simply return now. Right? So\u00a0\u00a0",
+      "start": 2444.36,
+      "duration": 6.78
+    },
+    {
+      "text": "now what we want to do is, if I open up postman is\u00a0\nyou see this ID right here, right? So I want to be\u00a0\u00a0",
+      "start": 2451.14,
+      "duration": 7.83
+    },
+    {
+      "text": "able to copy the ID, and then simply say, forward\u00a0\nslash, and then pass the ID. And then when I send\u00a0\u00a0",
+      "start": 2458.97,
+      "duration": 8.64
+    },
+    {
+      "text": "the request, I should get that person back. Right.\u00a0\nSo the way that we get the ID from the path is by\u00a0\u00a0",
+      "start": 2467.61,
+      "duration": 8.13
+    },
+    {
+      "text": "simply using an annotation, and the annotation is\u00a0\ncalled. So this one is at, and then path and then\u00a0\u00a0",
+      "start": 2475.74,
+      "duration": 8.76
+    },
+    {
+      "text": "variable. And the PATH variable that we want, is\u00a0\nan ID. So Id, just like that. And basically, this\u00a0\u00a0",
+      "start": 2484.5,
+      "duration": 11.01
+    },
+    {
+      "text": "is a type right here. So now let's go ahead and\u00a0\ndefine the actual mapping. So this will be add,\u00a0\u00a0",
+      "start": 2495.51,
+      "duration": 6.09
+    },
+    {
+      "text": "and then get and then mapping. And now because we\u00a0\nwant to have the actual ID in the path, so inside\u00a0\u00a0",
+      "start": 2501.6,
+      "duration": 9.6
+    },
+    {
+      "text": "simply save path. And then what you want is double\u00a0\nquotes, and then curly brackets, and then pass ID.\u00a0\u00a0",
+      "start": 2511.2,
+      "duration": 8.73
+    },
+    {
+      "text": "So basically, this will allow you to have forward\u00a0\nslash and then some ID. And then right here,\u00a0\u00a0",
+      "start": 2519.93,
+      "duration": 7.23
+    },
+    {
+      "text": "you're simply grabbing the ID, and then turning\u00a0\nthat into a unit. Right. So let's go ahead and\u00a0\u00a0",
+      "start": 2527.16,
+      "duration": 8.01
+    },
+    {
+      "text": "test this. So if I pretty much just restart\u00a0\nthe actual server, there we go up and running.\u00a0\u00a0",
+      "start": 2535.17,
+      "duration": 11.31
+    },
+    {
+      "text": "So if I open up postman, now we need to issue\u00a0\nsome requests. So you can see that, you know,\u00a0\u00a0",
+      "start": 2546.48,
+      "duration": 9.03
+    },
+    {
+      "text": "every time that we restart the server, we lose\u00a0\neverything from our list. That's a disadvantage\u00a0\u00a0",
+      "start": 2555.51,
+      "duration": 4.98
+    },
+    {
+      "text": "of having an in memory database. But for this\u00a0\nvideo, you can see exactly how everything works.\u00a0\u00a0",
+      "start": 2560.49,
+      "duration": 6.03
+    },
+    {
+      "text": "So let's go ahead and send a POST request there.\u00a0\nAnd then let's get everyone so remove the actual\u00a0\u00a0",
+      "start": 2566.52,
+      "duration": 9.27
+    },
+    {
+      "text": "you with there. So send. So we have knelson, right\u00a0\nthere. And basically now we can grab Nelson's ID,\u00a0\u00a0",
+      "start": 2575.79,
+      "duration": 11.55
+    },
+    {
+      "text": "and then do a forward slash, and then paste that.\u00a0\nRight. So now if I send, you can see that we\u00a0\u00a0",
+      "start": 2587.34,
+      "duration": 9.03
+    },
+    {
+      "text": "have only one object, right? It's not It's not an\u00a0\narray, but it's an object. And if I was to change\u00a0\u00a0",
+      "start": 2596.37,
+      "duration": 7.59
+    },
+    {
+      "text": "the ID for something that doesn't exist, send, you\u00a0\ncan see that actually, it's a bad request. Because\u00a0\u00a0",
+      "start": 2603.96,
+      "duration": 8.97
+    },
+    {
+      "text": "the you with it's completely wrong. So it's not\u00a0\nvalid you with that I've just sent to the server,\u00a0\u00a0",
+      "start": 2612.93,
+      "duration": 5.85
+    },
+    {
+      "text": "but you get the idea. So if I go ahead, and\u00a0\nlet's go ahead and add Anna Jones. So send,\u00a0\u00a0",
+      "start": 2618.78,
+      "duration": 8.37
+    },
+    {
+      "text": "and then let's get everyone, and let's grab\u00a0\nAnna Jones ID right there. And then Ford slash,\u00a0\u00a0",
+      "start": 2627.15,
+      "duration": 9.69
+    },
+    {
+      "text": "send that. In, see that works. Right. And in fact,\u00a0\nlet me go ahead and say you wait generator, and\u00a0\u00a0",
+      "start": 2636.84,
+      "duration": 10.2
+    },
+    {
+      "text": "let me generate the unit. So I want one unit here.\u00a0\nAnd if I grab this, and then go back to postman,\u00a0\u00a0",
+      "start": 2647.04,
+      "duration": 9.75
+    },
+    {
+      "text": "and then perform a get request with that up there.\u00a0\nSo if I delete everything, and then paste that\u00a0\u00a0",
+      "start": 2656.79,
+      "duration": 9.27
+    },
+    {
+      "text": "yo ID and then send you see that it's a 200. But\u00a0\nwe have nothing in our database without your ID.\u00a0\u00a0",
+      "start": 2666.06,
+      "duration": 12.78
+    },
+    {
+      "text": "Right? So as I said, so you shouldn't be throwing\u00a0\na 404 with a custom exception. But in this video,\u00a0\u00a0",
+      "start": 2678.84,
+      "duration": 8.19
+    },
+    {
+      "text": "you can see exactly that we are returning nothing\u00a0\nbecause there is no one without you it against our\u00a0\u00a0",
+      "start": 2687.03,
+      "duration": 5.79
+    },
+    {
+      "text": "database. So let's go ahead and implement the\u00a0\nremaining methods. So if I collapse this, so\u00a0\u00a0",
+      "start": 2692.82,
+      "duration": 7.05
+    },
+    {
+      "text": "Let's go ahead and implement everything in one go\u00a0\nnow. So open up the actual fake person data access\u00a0\u00a0",
+      "start": 2699.87,
+      "duration": 6.57
+    },
+    {
+      "text": "service. And to delete a person, what we need\u00a0\nto do is simply get the person if the person is\u00a0\u00a0",
+      "start": 2706.44,
+      "duration": 9.18
+    },
+    {
+      "text": "there, delete it, otherwise, return zero. So let's\u00a0\ngo ahead and simply say select. And then person by\u00a0\u00a0",
+      "start": 2715.62,
+      "duration": 9.54
+    },
+    {
+      "text": "ID, we're going to grab the ID. And remember, this\u00a0\nreturns an optional, so person, and then maybe,\u00a0\u00a0",
+      "start": 2725.16,
+      "duration": 7.41
+    },
+    {
+      "text": "and right here, I'll simply say, if, and then\u00a0\nperson may be dot, and then is empty. So if it is\u00a0\u00a0",
+      "start": 2732.57,
+      "duration": 10.35
+    },
+    {
+      "text": "empty, we want to return zero. Otherwise, what we\u00a0\nwant to do is actually remove from the database,\u00a0\u00a0",
+      "start": 2742.92,
+      "duration": 10.71
+    },
+    {
+      "text": "right, so if it's there, we want to remove so DB\u00a0\ndot and then remove, and then person, maybe dot\u00a0\u00a0",
+      "start": 2753.63,
+      "duration": 10.35
+    },
+    {
+      "text": "and then get just like that. And then return one,\u00a0\nright, so we know that we did delete this person.\u00a0\u00a0",
+      "start": 2763.98,
+      "duration": 8.16
+    },
+    {
+      "text": "Now let's go ahead and implement update person.\u00a0\nSo what we're going to do is simply say return and\u00a0\u00a0",
+      "start": 2772.14,
+      "duration": 7.53
+    },
+    {
+      "text": "then get or actually select person by ID, we're\u00a0\ngoing to pass the ID. And then what we want to\u00a0\u00a0",
+      "start": 2779.67,
+      "duration": 8.07
+    },
+    {
+      "text": "do is say dot and then map. So right here, we get\u00a0\na person, let's call it P. So P. And as I said,\u00a0\u00a0",
+      "start": 2787.74,
+      "duration": 9.51
+    },
+    {
+      "text": "if you want to learn about, you know Java streams,\u00a0\nmaps, operations filtering, go ahead and check my\u00a0\u00a0",
+      "start": 2797.25,
+      "duration": 7.05
+    },
+    {
+      "text": "YouTube video where I teach all of this. So now\u00a0\nlet's go ahead and try and get the actual index\u00a0\u00a0",
+      "start": 2804.3,
+      "duration": 6.15
+    },
+    {
+      "text": "of this person. So int, and then index of and\u00a0\nthen person to delete equals to and then DB dot,\u00a0\u00a0",
+      "start": 2810.45,
+      "duration": 10.77
+    },
+    {
+      "text": "and then index of and then pass the actual\u00a0\nperson, right. So now we have an index. So I'm\u00a0\u00a0",
+      "start": 2821.22,
+      "duration": 7.59
+    },
+    {
+      "text": "going to say if the actual index to the leat and\u00a0\nI'm missing a knee right there. So if the index\u00a0\u00a0",
+      "start": 2828.81,
+      "duration": 7.59
+    },
+    {
+      "text": "to delete is greater or equal to zero, what we\u00a0\nwant to do is actually set the actual person, so\u00a0\u00a0",
+      "start": 2836.4,
+      "duration": 10.56
+    },
+    {
+      "text": "we means that we found someone, right, so let's go\u00a0\nahead and say DB dot and then set and then index\u00a0\u00a0",
+      "start": 2846.96,
+      "duration": 7.02
+    },
+    {
+      "text": "of the person to delete, and then simply pass the\u00a0\nactual person, right. And now what we can do is\u00a0\u00a0",
+      "start": 2853.98,
+      "duration": 7.71
+    },
+    {
+      "text": "simply return one right here. So otherwise, so\u00a0\nelse, or we can simply say return and then zero.\u00a0\u00a0",
+      "start": 2861.69,
+      "duration": 9.45
+    },
+    {
+      "text": "And then right here, so because we need to return\u00a0\nan integer, simply say don't, and then Or else,\u00a0\u00a0",
+      "start": 2871.14,
+      "duration": 8.16
+    },
+    {
+      "text": "and then zero. Right. So basically, if I format\u00a0\nthis, so basically, I'm saying select the person,\u00a0\u00a0",
+      "start": 2879.3,
+      "duration": 8.25
+    },
+    {
+      "text": "and then map that person to something else,\u00a0\nright. And if the actual index of that person\u00a0\u00a0",
+      "start": 2887.55,
+      "duration": 9.93
+    },
+    {
+      "text": "is greater or equal to zero, we know that we\u00a0\nfound that person, and then set the contents\u00a0\u00a0",
+      "start": 2897.48,
+      "duration": 6.71
+    },
+    {
+      "text": "of that person to the new person that we've just\u00a0\nreceived from the client, and then return one,\u00a0\u00a0",
+      "start": 2904.19,
+      "duration": 5.64
+    },
+    {
+      "text": "everything is fine. Otherwise, return zero. Or\u00a0\nif select person by the is not present, we don't\u00a0\u00a0",
+      "start": 2909.83,
+      "duration": 8.4
+    },
+    {
+      "text": "do anything and simply return zero. So this is\u00a0\nwhat it means. So now let's go ahead and simply,\u00a0\u00a0",
+      "start": 2918.23,
+      "duration": 6.87
+    },
+    {
+      "text": "you know, feed this through the service, as well\u00a0\nas controller and then test it. So let's go ahead\u00a0\u00a0",
+      "start": 2925.1,
+      "duration": 6.66
+    },
+    {
+      "text": "and simply open up pass and service. So let's\u00a0\ngo ahead and save public and then ain't delete,\u00a0\u00a0",
+      "start": 2931.76,
+      "duration": 6.78
+    },
+    {
+      "text": "and then person. And then right here, we're going\u00a0\nto take the actual ID, so Id, and then this will\u00a0\u00a0",
+      "start": 2938.54,
+      "duration": 9.9
+    },
+    {
+      "text": "be very simple. All we need to do is simply say\u00a0\nreturn, and then person do that. And then the lead\u00a0\u00a0",
+      "start": 2948.44,
+      "duration": 7.26
+    },
+    {
+      "text": "by ID pass the actual ID, and we're done. To\u00a0\nupdate a person, sorry. So if I close that, so to\u00a0\u00a0",
+      "start": 2955.7,
+      "duration": 8.31
+    },
+    {
+      "text": "update a person, what we need to do is simply say,\u00a0\npublic, and then ENT, update, and then person. So\u00a0\u00a0",
+      "start": 2964.01,
+      "duration": 8.49
+    },
+    {
+      "text": "we're going to take the actual ID, so you ID and\u00a0\nthen ID and then this person is the new person,\u00a0\u00a0",
+      "start": 2972.5,
+      "duration": 9.39
+    },
+    {
+      "text": "so new and then person. Right? And then what\u00a0\nwe need to do, I simply say return personally,\u00a0\u00a0",
+      "start": 2981.89,
+      "duration": 8.37
+    },
+    {
+      "text": "oh Don and an update, and then Id right. So you\u00a0\ncan see that I don't have much logic going on\u00a0\u00a0",
+      "start": 2990.26,
+      "duration": 9.54
+    },
+    {
+      "text": "here. Here. And this is because, you know,\u00a0\nI'm just teaching you exactly how to use,\u00a0\u00a0",
+      "start": 2999.8,
+      "duration": 4.08
+    },
+    {
+      "text": "you know, Spring Boot to to create an API. But\u00a0\nessentially, you know, inside of this service,\u00a0\u00a0",
+      "start": 3003.88,
+      "duration": 6.48
+    },
+    {
+      "text": "you will have whatever logic your application\u00a0\nrequires, right. So I'm just making this simple\u00a0\u00a0",
+      "start": 3010.36,
+      "duration": 6.93
+    },
+    {
+      "text": "for you to understand exactly. So you don't\u00a0\nhave a lot of code going on. Basically, you see\u00a0\u00a0",
+      "start": 3017.29,
+      "duration": 5.31
+    },
+    {
+      "text": "the entire process of what we're doing. So now,\u00a0\nlet me go back to the actual person controller,\u00a0\u00a0",
+      "start": 3022.6,
+      "duration": 6.57
+    },
+    {
+      "text": "and simply expose those to a REST API. So the\u00a0\nfirst one is update, or actually delete. So let's\u00a0\u00a0",
+      "start": 3029.17,
+      "duration": 10.26
+    },
+    {
+      "text": "go ahead and say delete, so public, and then\u00a0\nvoid, and then delete, and then person by ID,\u00a0\u00a0",
+      "start": 3039.43,
+      "duration": 8.58
+    },
+    {
+      "text": "we simply pass the ID, and pretty much the same\u00a0\nthing at and then PATH variable. And then this\u00a0\u00a0",
+      "start": 3048.01,
+      "duration": 9.63
+    },
+    {
+      "text": "will be the ID. And then we want that to be\u00a0\na u ID, ID. And then return, Oh, actually,\u00a0\u00a0",
+      "start": 3057.64,
+      "duration": 11.85
+    },
+    {
+      "text": "there's no need to return here, because this is\u00a0\nvoid. So simply say person service dot, and then\u00a0\u00a0",
+      "start": 3069.49,
+      "duration": 6.81
+    },
+    {
+      "text": "the lead person passed the ID. Now this has to be\u00a0\nguess what at, and then remember, we are deleting\u00a0\u00a0",
+      "start": 3076.3,
+      "duration": 8.4
+    },
+    {
+      "text": "a resource from the server. So delete, and then\u00a0\nmapping. So now inside, we have to have the path,\u00a0\u00a0",
+      "start": 3084.7,
+      "duration": 9.03
+    },
+    {
+      "text": "and then the actual ID, right, so this ID is this\u00a0\none, right here, which we can pass down to the\u00a0\u00a0",
+      "start": 3093.73,
+      "duration": 9.69
+    },
+    {
+      "text": "service. So let's also go ahead and implement\u00a0\nthe actual update. So the update will be act,\u00a0\u00a0",
+      "start": 3103.42,
+      "duration": 6.75
+    },
+    {
+      "text": "and then put, and then mapping, and public. And\u00a0\nthen Floyd, and then update person. And then this\u00a0\u00a0",
+      "start": 3110.17,
+      "duration": 16.26
+    },
+    {
+      "text": "will take a person from the request body. So\u00a0\nart, and then request body will take a person\u00a0\u00a0",
+      "start": 3126.43,
+      "duration": 8.61
+    },
+    {
+      "text": "to update. There we go. And now simply say person\u00a0\nservice dot and then update. And in fact, we also\u00a0\u00a0",
+      "start": 3135.04,
+      "duration": 12.15
+    },
+    {
+      "text": "need the actual path. So the path will include the\u00a0\nactual ID. So Id, and let's go ahead and say that,\u00a0\u00a0",
+      "start": 3147.19,
+      "duration": 9.84
+    },
+    {
+      "text": "and then path and then variable. And that will\u00a0\ncontain the ID. And this will be a user ID,\u00a0\u00a0",
+      "start": 3157.03,
+      "duration": 14.26
+    },
+    {
+      "text": "and then call it ID. And there we go. So now we\u00a0\ncan pass ID and then person to update. Right.\u00a0\u00a0",
+      "start": 3171.29,
+      "duration": 10.44
+    },
+    {
+      "text": "And to be honest, this is all we have to do to\u00a0\nimplement our REST API. So let's go ahead and test\u00a0\u00a0",
+      "start": 3181.73,
+      "duration": 8.37
+    },
+    {
+      "text": "it. So I'm going to pretty much just restart the\u00a0\nserver. So let me go ahead and open up postman. So\u00a0\u00a0",
+      "start": 3190.1,
+      "duration": 9.48
+    },
+    {
+      "text": "let's start with one person. So let me send this\u00a0\nrequest. And then let me get everyone. So send,\u00a0\u00a0",
+      "start": 3199.58,
+      "duration": 10.29
+    },
+    {
+      "text": "you see that we have Nelson Mandela. So let's go\u00a0\nahead and change Nelson's name to something else.\u00a0\u00a0",
+      "start": 3209.87,
+      "duration": 8.1
+    },
+    {
+      "text": "So go ahead and simply create a new request. So\u00a0\ngo ahead and change this to a put and the body.\u00a0\u00a0",
+      "start": 3217.97,
+      "duration": 12.48
+    },
+    {
+      "text": "So instead of saying, Nelson Mandela, let's simply\u00a0\nsay that this is Alex. And inquiring, right. And\u00a0\u00a0",
+      "start": 3230.45,
+      "duration": 9.45
+    },
+    {
+      "text": "now let's go ahead and simply pass Nelson Mandela\u00a0\nright here. And basically, we're just changing his\u00a0\u00a0",
+      "start": 3239.9,
+      "duration": 8.58
+    },
+    {
+      "text": "name. So if I go ahead and send, you can see that\u00a0\nthe request did work. And now if I get everyone\u00a0\u00a0",
+      "start": 3248.48,
+      "duration": 8.85
+    },
+    {
+      "text": "from our database, so if I perform a get request,\u00a0\nand then send, you can see that that didn't work.\u00a0\u00a0",
+      "start": 3257.33,
+      "duration": 8.88
+    },
+    {
+      "text": "And let's go ahead and debug this in a second.\u00a0\nBut for now, let's go ahead and pretty much try\u00a0\u00a0",
+      "start": 3266.21,
+      "duration": 6.9
+    },
+    {
+      "text": "and delete this person. So Nelson Mandela. So\u00a0\nif I put forward slash and then the actual ID,\u00a0\u00a0",
+      "start": 3273.11,
+      "duration": 7.11
+    },
+    {
+      "text": "and then delete, and then send, we got 200. If we\u00a0\nget everyone, you see that Nelson is not there,\u00a0\u00a0",
+      "start": 3280.22,
+      "duration": 11.94
+    },
+    {
+      "text": "and it's been deleted. So we had a bag. So if\u00a0\nI post let's go ahead and Post, Anna Jones. And\u00a0\u00a0",
+      "start": 3292.16,
+      "duration": 10.32
+    },
+    {
+      "text": "basically, we couldn't update the actual name. So\u00a0\nif I get an A Jones, get the actual ID, and then\u00a0\u00a0",
+      "start": 3302.48,
+      "duration": 10.35
+    },
+    {
+      "text": "perform a put. And this will be Anna Jones Id just\u00a0\nlike that. And then body. And then let's, let's\u00a0\u00a0",
+      "start": 3312.83,
+      "duration": 17.37
+    },
+    {
+      "text": "simply say update and then update, send. Still a\u00a0\n200. But if we get everyone, you see that still\u00a0\u00a0",
+      "start": 3330.2,
+      "duration": 11.79
+    },
+    {
+      "text": "Annie Jones, so we have a bank. So let's go\u00a0\nahead and try and find out why exactly this is\u00a0\u00a0",
+      "start": 3341.99,
+      "duration": 5.22
+    },
+    {
+      "text": "happening. So, let me go back to IntelliJ and then\u00a0\nclose this and then open up the actual data access\u00a0\u00a0",
+      "start": 3347.21,
+      "duration": 10.29
+    },
+    {
+      "text": "service. And now this is the actual method. So\u00a0\nwe are selecting the person mapping. And then so\u00a0\u00a0",
+      "start": 3357.5,
+      "duration": 10.83
+    },
+    {
+      "text": "basically, so right here we have index of person\u00a0\nto delete. So this would be actual update. So to\u00a0\u00a0",
+      "start": 3368.33,
+      "duration": 8.82
+    },
+    {
+      "text": "update and DB index of person. So basically,\u00a0\nyes, so this is the error. So so right here,\u00a0\u00a0",
+      "start": 3377.15,
+      "duration": 13.68
+    },
+    {
+      "text": "so you see that we have, so this person right\u00a0\nhere. So this is what we want to update. So right,\u00a0\u00a0",
+      "start": 3390.83,
+      "duration": 6.0
+    },
+    {
+      "text": "so let me rename this to update, right, so the\u00a0\nindex of person to update, you know, it's minus\u00a0\u00a0",
+      "start": 3396.83,
+      "duration": 8.55
+    },
+    {
+      "text": "one. So this will always return zero. So what\u00a0\nwe want is actual p, so P is the actual person,\u00a0\u00a0",
+      "start": 3405.38,
+      "duration": 7.71
+    },
+    {
+      "text": "in fact, just I mean, rename this to person. So\u00a0\nwe want this person that we found. So person,\u00a0\u00a0",
+      "start": 3413.09,
+      "duration": 7.47
+    },
+    {
+      "text": "and then this should return the actual index. And\u00a0\nthen if it's bigger or equal to zero, what we want\u00a0\u00a0",
+      "start": 3420.56,
+      "duration": 7.86
+    },
+    {
+      "text": "is Neal, so because this update doesn't contain\u00a0\nthe actual ID, so we need new person, and then\u00a0\u00a0",
+      "start": 3428.42,
+      "duration": 9.33
+    },
+    {
+      "text": "pass the ID, and then simply update dot and then\u00a0\nget name. So yeah, I think this makes more sense.\u00a0\u00a0",
+      "start": 3437.75,
+      "duration": 9.36
+    },
+    {
+      "text": "So let's go ahead and restart the server. There\u00a0\nwe go. So now if I open up postman and then pretty\u00a0\u00a0",
+      "start": 3447.11,
+      "duration": 16.14
+    },
+    {
+      "text": "much just get so let's start from scratch. So no\u00a0\none in the database. Let's go ahead and post Anna\u00a0\u00a0",
+      "start": 3463.25,
+      "duration": 7.59
+    },
+    {
+      "text": "Jones. And now we have to get let's go ahead and\u00a0\nget so we get the actual uod of Anna Jones. And\u00a0\u00a0",
+      "start": 3470.84,
+      "duration": 10.11
+    },
+    {
+      "text": "then right here, let's go ahead and perform a put\u00a0\nto this endpoint and simply pass Anna Jones you\u00a0\u00a0",
+      "start": 3480.95,
+      "duration": 11.37
+    },
+    {
+      "text": "ID or ID. And then in the actual body. Let's also\u00a0\nchange this to Anna, and then Montana, just like\u00a0\u00a0",
+      "start": 3492.32,
+      "duration": 8.76
+    },
+    {
+      "text": "that. And then if we send, so we got 200. And now\u00a0\nthis should work. So go ahead and send. And that.\u00a0\u00a0",
+      "start": 3501.08,
+      "duration": 8.34
+    },
+    {
+      "text": "So you can see that this now works. So you see\u00a0\nthat we pretty much just managed to implement\u00a0\u00a0",
+      "start": 3510.74,
+      "duration": 7.56
+    },
+    {
+      "text": "all of the methods defined in our API. So it is\u00a0\nnice to have like tests for everything right here.\u00a0\u00a0",
+      "start": 3518.3,
+      "duration": 9.12
+    },
+    {
+      "text": "And basically I wrote tests for this class. So\u00a0\ngo ahead and download the repo down below. And\u00a0\u00a0",
+      "start": 3527.42,
+      "duration": 7.41
+    },
+    {
+      "text": "you can run all the tests and see that this works\u00a0\nas expected. So I've got unit tests around all of\u00a0\u00a0",
+      "start": 3534.83,
+      "duration": 6.72
+    },
+    {
+      "text": "this. So one last thing that I want to mention\u00a0\nis that you see inside of this person controller\u00a0\u00a0",
+      "start": 3541.55,
+      "duration": 8.19
+    },
+    {
+      "text": "right here. So this person controller, we\u00a0\ncan have, you know, some annotations that\u00a0\u00a0",
+      "start": 3549.74,
+      "duration": 7.1
+    },
+    {
+      "text": "enforce null ability in our application. So we can\u00a0\npretty much just use one, attach some annotations,\u00a0\u00a0",
+      "start": 3556.84,
+      "duration": 9.06
+    },
+    {
+      "text": "and enforce that this object right here is always\u00a0\npresent, and also valid. So go ahead and open up\u00a0\u00a0",
+      "start": 3565.9,
+      "duration": 8.37
+    },
+    {
+      "text": "person model. And then right here, what we can\u00a0\ndo is actually say that this field right here,\u00a0\u00a0",
+      "start": 3574.27,
+      "duration": 8.13
+    },
+    {
+      "text": "so the actual name, this cannot be blank, so act\u00a0\nand then not and then blank, right? So the reason\u00a0\u00a0",
+      "start": 3582.4,
+      "duration": 9.33
+    },
+    {
+      "text": "why I'm not saying that no, is because if you have\u00a0\nan empty string, it's not No, but if you have an\u00a0\u00a0",
+      "start": 3591.73,
+      "duration": 6.39
+    },
+    {
+      "text": "empty string, it's actually blank. So basically,\u00a0\nwe don't want that to be blank, right? So then go\u00a0\u00a0",
+      "start": 3598.12,
+      "duration": 6.42
+    },
+    {
+      "text": "back to the actual controller. And now you can say\u00a0\nthat the request body. So this has to be. So add\u00a0\u00a0",
+      "start": 3604.54,
+      "duration": 8.16
+    },
+    {
+      "text": "and then valid, right? And then we can also say\u00a0\nthat this must not be no. So we could also do the\u00a0\u00a0",
+      "start": 3612.7,
+      "duration": 8.13
+    },
+    {
+      "text": "same here. So we can enforce that this is valid,\u00a0\nand also add and then not know, right? So now if I\u00a0\u00a0",
+      "start": 3620.83,
+      "duration": 8.85
+    },
+    {
+      "text": "pretty much restart the server, so you see exactly\u00a0\nwhat we're doing. So basically, we want to fail as\u00a0\u00a0",
+      "start": 3629.68,
+      "duration": 7.02
+    },
+    {
+      "text": "soon as possible instead of having to deal with\u00a0\nnullability inside of our code. So now let's go\u00a0\u00a0",
+      "start": 3636.7,
+      "duration": 6.87
+    },
+    {
+      "text": "ahead and open up postman. And then let's go\u00a0\nahead and pretty much try and post someone\u00a0\u00a0",
+      "start": 3643.57,
+      "duration": 8.46
+    },
+    {
+      "text": "to our database. So right here, so you see that\u00a0\nwe have Anna Jones, but if we send for example,\u00a0\u00a0",
+      "start": 3652.03,
+      "duration": 6.36
+    },
+    {
+      "text": "blank, so send, you'll see that we get an error.\u00a0\nAnd basically, this is working as expected,\u00a0\u00a0",
+      "start": 3658.39,
+      "duration": 7.77
+    },
+    {
+      "text": "as expected. So you see that it's a bad request.\u00a0\nAnd it's pretty much saying that validation fail\u00a0\u00a0",
+      "start": 3666.16,
+      "duration": 6.99
+    },
+    {
+      "text": "for object person right here. So this is awesome.\u00a0\nAnd you can see the actual default message,\u00a0\u00a0",
+      "start": 3673.15,
+      "duration": 5.91
+    },
+    {
+      "text": "which says that the field name must not be blank.\u00a0\nSo now if I go ahead and add the correct payload,\u00a0\u00a0",
+      "start": 3679.06,
+      "duration": 9.58
+    },
+    {
+      "text": "so right here, so let's go ahead and say, john,\u00a0\nand then Jones. And then send, you can see that\u00a0\u00a0",
+      "start": 3688.64,
+      "duration": 10.89
+    },
+    {
+      "text": "we have a 200 status code. And if I go ahead and\u00a0\nget everyone in, see that we have john Jones. So\u00a0\u00a0",
+      "start": 3699.53,
+      "duration": 8.64
+    },
+    {
+      "text": "this is it to be honest. So now you should be\u00a0\nfamiliar with Spring Boot and writing API's for\u00a0\u00a0",
+      "start": 3708.17,
+      "duration": 9.78
+    },
+    {
+      "text": "your application. So now the cool thing about it\u00a0\nis that you can have a client API, and then do\u00a0\u00a0",
+      "start": 3717.95,
+      "duration": 5.85
+    },
+    {
+      "text": "all kinds of things depending on your application.\u00a0\nSo one more thing, actually, that I forgot to show\u00a0\u00a0",
+      "start": 3723.8,
+      "duration": 5.91
+    },
+    {
+      "text": "you is dependency injection, right? So let's say\u00a0\nthat we want to have a Postgres implementation,\u00a0\u00a0",
+      "start": 3729.71,
+      "duration": 7.53
+    },
+    {
+      "text": "right, another database or connecting to a\u00a0\ndifferent database. So how do we change that\u00a0\u00a0",
+      "start": 3737.24,
+      "duration": 5.94
+    },
+    {
+      "text": "without changing pretty much anything apart\u00a0\nfrom one line of code. So to do that, what we\u00a0\u00a0",
+      "start": 3743.18,
+      "duration": 6.87
+    },
+    {
+      "text": "need to do is open up the actual do package, and\u00a0\nthen simply create a new class. And right here,\u00a0\u00a0",
+      "start": 3750.05,
+      "duration": 7.53
+    },
+    {
+      "text": "simply call it for example. person listening\u00a0\nwas call it person. And then data, access,\u00a0\u00a0",
+      "start": 3757.58,
+      "duration": 11.76
+    },
+    {
+      "text": "and then service, right, let's simply call it\u00a0\nthat. So this is a real thing now. So okay,\u00a0\u00a0",
+      "start": 3769.34,
+      "duration": 6.21
+    },
+    {
+      "text": "implement and then person, da, oh. And then\u00a0\nimplement all the methods. And then right here,\u00a0\u00a0",
+      "start": 3775.55,
+      "duration": 11.34
+    },
+    {
+      "text": "so when we select everyone, I simply return\u00a0\nlist, dot, and then all of and then new,\u00a0\u00a0",
+      "start": 3786.89,
+      "duration": 10.35
+    },
+    {
+      "text": "and then person, your weird dot random mu ID. And\u00a0\nthen, let's simply say from Postgres dB, right? So\u00a0\u00a0",
+      "start": 3797.24,
+      "duration": 11.4
+    },
+    {
+      "text": "now what we need to do is annotate this with ADD,\u00a0\nand then repository, and then simply say that this\u00a0\u00a0",
+      "start": 3808.64,
+      "duration": 8.13
+    },
+    {
+      "text": "is a Postgres implementation, right? And then to\u00a0\nchange our implementation, right, all we have to\u00a0\u00a0",
+      "start": 3816.77,
+      "duration": 9.64
+    },
+    {
+      "text": "do is grab this name right here, and then go where\u00a0\nyou inject the actual interface, which is inside\u00a0\u00a0",
+      "start": 3826.41,
+      "duration": 6.69
+    },
+    {
+      "text": "of the service, right? So person service. So now\u00a0\ninstead of fake do simply use Postgres, like that.\u00a0\u00a0",
+      "start": 3833.1,
+      "duration": 8.58
+    },
+    {
+      "text": "Now, if I restart the actual server, and then\u00a0\nopen up postman now if I perform a get, you can\u00a0\u00a0",
+      "start": 3841.68,
+      "duration": 14.91
+    },
+    {
+      "text": "see that we pretty much switched our database,\u00a0\nwe just one line of code. And you can see that\u00a0\u00a0",
+      "start": 3856.59,
+      "duration": 5.76
+    },
+    {
+      "text": "this now is coming from a Postgres database. So\u00a0\nI'm actually planning to do a video on you know,\u00a0\u00a0",
+      "start": 3862.35,
+      "duration": 7.89
+    },
+    {
+      "text": "connecting to a real Postgres database. But go\u00a0\nahead and check my channel because I've got a\u00a0\u00a0",
+      "start": 3870.24,
+      "duration": 6.12
+    },
+    {
+      "text": "video on how to spin up a Postgres container using\u00a0\nDocker, and also an example with Spring Boot. So\u00a0\u00a0",
+      "start": 3876.36,
+      "duration": 5.97
+    },
+    {
+      "text": "go ahead and check my video on that. But I'm gonna\u00a0\nmake a second part on this video connecting to a\u00a0\u00a0",
+      "start": 3882.33,
+      "duration": 6.63
+    },
+    {
+      "text": "real database. So the last thing that I'm going\u00a0\nto show you exactly how to spin up everything.\u00a0\u00a0",
+      "start": 3888.96,
+      "duration": 7.8
+    },
+    {
+      "text": "So go ahead and stop your server. Now what I want\u00a0\nto show you is actually how to spin up the actual\u00a0\u00a0",
+      "start": 3896.76,
+      "duration": 6.6
+    },
+    {
+      "text": "jar. So this is the, the the jar that you can\u00a0\ndeploy to a server and have your application up\u00a0\u00a0",
+      "start": 3903.36,
+      "duration": 6.93
+    },
+    {
+      "text": "and running. So I'm going to simply collapse that.\u00a0\nAnd then inside of Maven, so go ahead and open up\u00a0\u00a0",
+      "start": 3910.29,
+      "duration": 7.86
+    },
+    {
+      "text": "this tab right here. So Maven, and you should\u00a0\nsee a target folder. So if you don't see that,\u00a0\u00a0",
+      "start": 3918.15,
+      "duration": 6.03
+    },
+    {
+      "text": "so if I delete that, simply go ahead and open up\u00a0\nlifecycle, and then simply say, install. There we\u00a0\u00a0",
+      "start": 3924.18,
+      "duration": 14.91
+    },
+    {
+      "text": "go. So this is actually running some tests. And\u00a0\nthere we go, you see that we have a target folder\u00a0\u00a0",
+      "start": 3939.09,
+      "duration": 5.73
+    },
+    {
+      "text": "right here. So inside of the target folder, go\u00a0\nahead and simply right click, and then open in\u00a0\u00a0",
+      "start": 3944.82,
+      "duration": 7.32
+    },
+    {
+      "text": "Terminal. So you should see that we have this demo\u00a0\n001 snapshot dot jar, the jar, and this is what\u00a0\u00a0",
+      "start": 3952.14,
+      "duration": 10.77
+    },
+    {
+      "text": "we can pretty much just run on the actual server,\u00a0\nright? So when you deploy this to any environment,\u00a0\u00a0",
+      "start": 3962.91,
+      "duration": 6.63
+    },
+    {
+      "text": "so just to show you, so if I open a post, man,\u00a0\nso if I send a request, you see that the server\u00a0\u00a0",
+      "start": 3969.54,
+      "duration": 7.92
+    },
+    {
+      "text": "is not up and running. So to kick off this jar,\u00a0\nall you have to do is simply say Java, and right\u00a0\u00a0",
+      "start": 3977.46,
+      "duration": 7.89
+    },
+    {
+      "text": "here. So if I scroll up, you can see that so if\u00a0\nI scroll up, you'll see that we can say Java,\u00a0\u00a0",
+      "start": 3985.35,
+      "duration": 6.72
+    },
+    {
+      "text": "and then minus jar, and then pass the actual\u00a0\njar. So go ahead and simply say Java, minus,\u00a0\u00a0",
+      "start": 3992.07,
+      "duration": 5.46
+    },
+    {
+      "text": "and then jar, and then the actual job. So the job\u00a0\nname is demo. And then if I press tab, you'll see\u00a0\u00a0",
+      "start": 3998.58,
+      "duration": 8.55
+    },
+    {
+      "text": "that we get auto completion. And then all I have\u00a0\nto do is press Enter. And you can see that now we\u00a0\u00a0",
+      "start": 4007.13,
+      "duration": 7.92
+    },
+    {
+      "text": "are starting our server. So right here, Tomcat\u00a0\nstarted on port 8080. And what I'm going to do\u00a0\u00a0",
+      "start": 4015.05,
+      "duration": 7.62
+    },
+    {
+      "text": "now is simply open up my web browser. And this is\u00a0\nthe actual API that you would use, so localhost,\u00a0\u00a0",
+      "start": 4022.67,
+      "duration": 6.93
+    },
+    {
+      "text": "and then 8080, and an API, and then v one, and\u00a0\nthen person, and then enter. There we go. So\u00a0\u00a0",
+      "start": 4029.6,
+      "duration": 10.53
+    },
+    {
+      "text": "you see that we have a JSON that we can consume.\u00a0\nAnd basically, you can distribute this and have\u00a0\u00a0",
+      "start": 4040.13,
+      "duration": 6.93
+    },
+    {
+      "text": "1000s of clients consume your API. So I hope you\u00a0\nhad fun implementing this application or this API\u00a0\u00a0",
+      "start": 4047.06,
+      "duration": 10.08
+    },
+    {
+      "text": "with Spring Boot. And basically, we achieved\u00a0\neverything. So we have, you know, a client.\u00a0\u00a0",
+      "start": 4057.14,
+      "duration": 6.09
+    },
+    {
+      "text": "So in our case was postman, we implemented get\u00a0\npost, delete, and pull requests. Through the\u00a0\u00a0",
+      "start": 4063.23,
+      "duration": 6.79
+    },
+    {
+      "text": "actual controller layer, we had a service layer\u00a0\ndata access layer for a database, you saw how\u00a0\u00a0",
+      "start": 4070.02,
+      "duration": 7.65
+    },
+    {
+      "text": "to implement an in memory database. And then you\u00a0\nsaw how easy it was to switch from databases. And\u00a0\u00a0",
+      "start": 4077.67,
+      "duration": 7.05
+    },
+    {
+      "text": "then we return the actual response to the actual\u00a0\nclient, which is what you see right here. So as\u00a0\u00a0",
+      "start": 4084.72,
+      "duration": 7.44
+    },
+    {
+      "text": "I said, I'm going to do a second part on this\u00a0\nvideo, I really want to add value by connecting\u00a0\u00a0",
+      "start": 4092.16,
+      "duration": 6.51
+    },
+    {
+      "text": "to a real Postgres instance, which to be honest,\u00a0\nis not going to be a lot of work, as you saw,\u00a0\u00a0",
+      "start": 4098.67,
+      "duration": 5.94
+    },
+    {
+      "text": "it's just switching one line of code and then\u00a0\nimplementing the actual connectivity to Postgres.\u00a0\u00a0",
+      "start": 4104.61,
+      "duration": 6.93
+    },
+    {
+      "text": "So now, let's actually go ahead and pretty much\u00a0\njust use, we're actually connected to a real\u00a0\u00a0",
+      "start": 4119.07,
+      "duration": 10.86
+    },
+    {
+      "text": "database. The database engine that we're going\u00a0\nto be using for this second part of this crash\u00a0\u00a0",
+      "start": 4129.93,
+      "duration": 5.07
+    },
+    {
+      "text": "course, is this amazing database engine called\u00a0\nPostgres. So if you want to learn more about\u00a0\u00a0",
+      "start": 4135.0,
+      "duration": 7.23
+    },
+    {
+      "text": "Postgres, you can go ahead and check my website,\u00a0\nwhere I've got this PostgreSQL Crash Course,\u00a0\u00a0",
+      "start": 4142.23,
+      "duration": 6.24
+    },
+    {
+      "text": "or actually, it's a course about four hours long,\u00a0\nand it's absolutely free. So you can see the\u00a0\u00a0",
+      "start": 4148.47,
+      "duration": 5.82
+    },
+    {
+      "text": "roadmap right here, and a cover the essentials\u00a0\nthat you need to know, in order to be familiar\u00a0\u00a0",
+      "start": 4154.29,
+      "duration": 5.94
+    },
+    {
+      "text": "with Postgres. And by far, actually, by far, both\u00a0\nprice is the best database out there. So go ahead\u00a0\u00a0",
+      "start": 4160.23,
+      "duration": 8.07
+    },
+    {
+      "text": "and check it out, go ahead and enroll. And it's\u00a0\nabsolutely free. So if I go back to the diagram,\u00a0\u00a0",
+      "start": 4168.3,
+      "duration": 5.19
+    },
+    {
+      "text": "so you can see that right here, we have this\u00a0\ndata access layer, and instead of talking to a\u00a0\u00a0",
+      "start": 4173.49,
+      "duration": 6.42
+    },
+    {
+      "text": "fake database, we're going to connect to a real\u00a0\ndatabase, which will be Postgres. So for this\u00a0\u00a0",
+      "start": 4179.91,
+      "duration": 7.17
+    },
+    {
+      "text": "database, what I'm going to be using his Docker,\u00a0\nso I'm going to use Docker and simply say Postgres\u00a0\u00a0",
+      "start": 4187.08,
+      "duration": 6.18
+    },
+    {
+      "text": "and go ahead and click on this very first link\u00a0\nand Basically, if you don't know about Postgres\u00a0\u00a0",
+      "start": 4193.26,
+      "duration": 9.27
+    },
+    {
+      "text": "and Docker or Docker, go ahead and check my video.\u00a0\nSo I've got this video right here, where I cover\u00a0\u00a0",
+      "start": 4202.53,
+      "duration": 7.08
+    },
+    {
+      "text": "about where I covered Docker and Postgres in about\u00a0\n10 minutes. So everything I'm going to teach you,\u00a0\u00a0",
+      "start": 4209.61,
+      "duration": 7.05
+    },
+    {
+      "text": "you can find on this video. So if I close that,\u00a0\nand basically is really straightforward. So you\u00a0\u00a0",
+      "start": 4216.66,
+      "duration": 8.19
+    },
+    {
+      "text": "can see that they have some description on what\u00a0\nis Postgres. And basically, this is how you start\u00a0\u00a0",
+      "start": 4224.85,
+      "duration": 6.81
+    },
+    {
+      "text": "an instance, once you have Postgres installed.\u00a0\nSo let me go ahead and simply grab this command\u00a0\u00a0",
+      "start": 4231.66,
+      "duration": 8.07
+    },
+    {
+      "text": "right here. So let me just grab this command, and\u00a0\nthen go ahead and open up your terminal iterm, or\u00a0\u00a0",
+      "start": 4239.73,
+      "duration": 7.71
+    },
+    {
+      "text": "command line. So go ahead and simply open that up.\u00a0\nAnd what I'm going to do is simply paste that in.\u00a0\u00a0",
+      "start": 4247.44,
+      "duration": 8.08
+    },
+    {
+      "text": "So actually, I didn't copy that. So let me just\u00a0\ngrab this. And then paste that in, basically what\u00a0\u00a0",
+      "start": 4255.52,
+      "duration": 8.91
+    },
+    {
+      "text": "we're doing here, so just let me explain so so\u00a0\nlet's start from the very first command. So Docker\u00a0\u00a0",
+      "start": 4264.43,
+      "duration": 6.51
+    },
+    {
+      "text": "run, so this is the Docker command. And then I'm\u00a0\ngoing to name this container as so let me simply\u00a0\u00a0",
+      "start": 4270.94,
+      "duration": 7.83
+    },
+    {
+      "text": "rename this to, let's say, post grass, and then\u00a0\ndash, sprink. And then right here, so dash E is\u00a0\u00a0",
+      "start": 4278.77,
+      "duration": 9.12
+    },
+    {
+      "text": "the environment variable. So we need that to set\u00a0\nthe actual password. So let's simply keep things\u00a0\u00a0",
+      "start": 4287.89,
+      "duration": 6.36
+    },
+    {
+      "text": "simple and simply have a very weak password. So\u00a0\npassword, and then minus d, Postgres. And this is\u00a0\u00a0",
+      "start": 4294.25,
+      "duration": 8.22
+    },
+    {
+      "text": "the actual image and go ahead and simply change\u00a0\nthis to Postgres, and then Alpine. So this is\u00a0\u00a0",
+      "start": 4302.47,
+      "duration": 7.29
+    },
+    {
+      "text": "the smallest version. And then what we need to do\u00a0\nis also expose a port. So we're going to take the\u00a0\u00a0",
+      "start": 4309.76,
+      "duration": 6.9
+    },
+    {
+      "text": "port that is running inside of that Docker\u00a0\ncontainer. So 5432, and then expose that\u00a0\u00a0",
+      "start": 4316.66,
+      "duration": 6.18
+    },
+    {
+      "text": "to the outside world, as 5432. So basically, what\u00a0\nwe're doing, and so basically, this minus D is in\u00a0\u00a0",
+      "start": 4322.84,
+      "duration": 11.49
+    },
+    {
+      "text": "detached mode. So as soon as I press enter, then\u00a0\nwe can carry on doing all the things. So go ahead\u00a0\u00a0",
+      "start": 4334.33,
+      "duration": 6.18
+    },
+    {
+      "text": "and check my video if you don't quite understand\u00a0\nthis, because I teach you all of this. So go ahead\u00a0\u00a0",
+      "start": 4340.51,
+      "duration": 5.43
+    },
+    {
+      "text": "and simply press Enter. And there we go. So now\u00a0\nif I go ahead and simply say Docker, and then PS,\u00a0\u00a0",
+      "start": 4345.94,
+      "duration": 6.72
+    },
+    {
+      "text": "you can see that we have this container right\u00a0\nhere. And the name is Postgres spring. So go\u00a0\u00a0",
+      "start": 4352.66,
+      "duration": 7.29
+    },
+    {
+      "text": "ahead and simply say Docker, and then port, and\u00a0\nthen post, an Ingress dash spring. And you can\u00a0\u00a0",
+      "start": 4359.95,
+      "duration": 9.09
+    },
+    {
+      "text": "see that we are exposing the container port to\u00a0\nthe outside world, on localhost, and then 5432.\u00a0\u00a0",
+      "start": 4369.04,
+      "duration": 8.79
+    },
+    {
+      "text": "And by the way, 5432. This is a default port for\u00a0\nPostgres. So now that we have a database, so we\u00a0\u00a0",
+      "start": 4377.83,
+      "duration": 8.99
+    },
+    {
+      "text": "can log into it, and then perform various things.\u00a0\nSo I want to show you exactly how to SSH into this\u00a0\u00a0",
+      "start": 4386.82,
+      "duration": 6.36
+    },
+    {
+      "text": "box in a second. But for now, you have a container\u00a0\nrunning and exposing a port 15432. So now what we\u00a0\u00a0",
+      "start": 4393.18,
+      "duration": 9.18
+    },
+    {
+      "text": "need to do is actually go and open up IntelliJ.\u00a0\nAnd let's actually connect to this database. So\u00a0\u00a0",
+      "start": 4402.36,
+      "duration": 6.09
+    },
+    {
+      "text": "what I want to do is first revert this because I\u00a0\nwant to connect to Postgres. And what we need to\u00a0\u00a0",
+      "start": 4408.45,
+      "duration": 7.41
+    },
+    {
+      "text": "do is if I actually stopped that, and then close\u00a0\nthat, so open up the resources. And by the way,\u00a0\u00a0",
+      "start": 4415.86,
+      "duration": 7.92
+    },
+    {
+      "text": "I didn't mention that we have some tests right\u00a0\nhere. So if I open up tests, so you can see that\u00a0\u00a0",
+      "start": 4423.78,
+      "duration": 6.33
+    },
+    {
+      "text": "I even took some time to write some tests to\u00a0\nmake sure that everything works. So let me go\u00a0\u00a0",
+      "start": 4430.11,
+      "duration": 6.03
+    },
+    {
+      "text": "ahead and close this. And then what we're going to\u00a0\ndo is open up this application dot properties. So\u00a0\u00a0",
+      "start": 4436.14,
+      "duration": 7.77
+    },
+    {
+      "text": "application application dot properties, this is\u00a0\nwhere you define the connection details to your\u00a0\u00a0",
+      "start": 4443.91,
+      "duration": 7.38
+    },
+    {
+      "text": "database. So go ahead and pretty much just delete\u00a0\nthe application properties. So go ahead and delete\u00a0\u00a0",
+      "start": 4451.29,
+      "duration": 8.58
+    },
+    {
+      "text": "application dot properties. And inside what I want\u00a0\nreally is a file and simply call it application\u00a0\u00a0",
+      "start": 4459.87,
+      "duration": 9.12
+    },
+    {
+      "text": "dot and then yamo wash that could have simply\u00a0\nrenamed that to yamo. But it's fine. So okay,\u00a0\u00a0",
+      "start": 4468.99,
+      "duration": 7.98
+    },
+    {
+      "text": "and not for now, I'm going to commit this in a\u00a0\nsecond so you can have everything on a branch.\u00a0\u00a0",
+      "start": 4476.97,
+      "duration": 6.54
+    },
+    {
+      "text": "So now inside of this application dot yamo. This\u00a0\nis where we define all the connection details to\u00a0\u00a0",
+      "start": 4483.51,
+      "duration": 7.59
+    },
+    {
+      "text": "our database. But before we do that, what we\u00a0\nneed to do is actually add some dependencies\u00a0\u00a0",
+      "start": 4491.1,
+      "duration": 5.85
+    },
+    {
+      "text": "that will allow us to connect To databases have\u00a0\nthe drivers and then also give us the ability to\u00a0\u00a0",
+      "start": 4496.95,
+      "duration": 9.75
+    },
+    {
+      "text": "write SQL commands against our database. So for\u00a0\nthat, what we need to do is open up palm dot XML.\u00a0\u00a0",
+      "start": 4506.7,
+      "duration": 7.56
+    },
+    {
+      "text": "And just let me collapse this for a second. And\u00a0\nyou can see some information about this project,\u00a0\u00a0",
+      "start": 4514.26,
+      "duration": 9.84
+    },
+    {
+      "text": "I'm using Java 11. The version of Spring Boot\u00a0\nis 2.13 release. And then you can see that we\u00a0\u00a0",
+      "start": 4524.1,
+      "duration": 8.4
+    },
+    {
+      "text": "have some dependencies right here. So this is the\u00a0\nactual dependency for Spring Boot starter web. So\u00a0\u00a0",
+      "start": 4532.5,
+      "duration": 6.54
+    },
+    {
+      "text": "this gives you the ability to have a Tomcat server\u00a0\nup and running and write some API's using Spring\u00a0\u00a0",
+      "start": 4539.04,
+      "duration": 6.81
+    },
+    {
+      "text": "Boot MVC, so on and so forth. And then we have\u00a0\nthis one right here. So Spring Boot starter test\u00a0\u00a0",
+      "start": 4545.85,
+      "duration": 6.15
+    },
+    {
+      "text": "for writing tests. And then we have this set for\u00a0\nj, which is pretty much an assertion library for\u00a0\u00a0",
+      "start": 4552.0,
+      "duration": 7.2
+    },
+    {
+      "text": "writing unit tests. So the dependencies that we\u00a0\nneed are the following. So go ahead and simply add\u00a0\u00a0",
+      "start": 4559.2,
+      "duration": 6.36
+    },
+    {
+      "text": "a new dependency. So I'm going to press Enter. And\u00a0\nyou can see that now we can add a new dependency.\u00a0\u00a0",
+      "start": 4565.56,
+      "duration": 6.18
+    },
+    {
+      "text": "So the first one that I need is from all dot\u00a0\nspring framework dot boot, so it's me grab that,\u00a0\u00a0",
+      "start": 4571.74,
+      "duration": 7.77
+    },
+    {
+      "text": "and then paste that in. And then the artifact ID\u00a0\nthat we need will be spring, and then dash and\u00a0\u00a0",
+      "start": 4579.51,
+      "duration": 9.15
+    },
+    {
+      "text": "then boot, dash, and then Stata and then dash\u00a0\nJDBC. So let's actually duplicate this. And then\u00a0\u00a0",
+      "start": 4588.66,
+      "duration": 13.56
+    },
+    {
+      "text": "what we need is org dot and then post and then\u00a0\ndress keywell. And then the artifact ID is simply\u00a0\u00a0",
+      "start": 4602.22,
+      "duration": 9.96
+    },
+    {
+      "text": "PostgreSQL. So just let me grab that. So that will\u00a0\nbe that. And then what we need is simply have a\u00a0\u00a0",
+      "start": 4612.18,
+      "duration": 9.03
+    },
+    {
+      "text": "scope. And then this will be only at runtime.\u00a0\nAnd finally, we need a net of dependency. And\u00a0\u00a0",
+      "start": 4621.21,
+      "duration": 7.32
+    },
+    {
+      "text": "this time, this will be org, dot and then fly way.\u00a0\nAnd I'm gonna explain this in a second. And then\u00a0\u00a0",
+      "start": 4628.53,
+      "duration": 10.8
+    },
+    {
+      "text": "dB. And then what we need is simply fly. And then\u00a0\nway, and then core, wash the dash, and then core,\u00a0\u00a0",
+      "start": 4639.33,
+      "duration": 11.07
+    },
+    {
+      "text": "just like that. So all of these dependencies will\u00a0\nallow us to connect to a database. And basically,\u00a0\u00a0",
+      "start": 4650.4,
+      "duration": 8.58
+    },
+    {
+      "text": "this is what allows us to write, or actually it\u00a0\ngives us an awesome API that we can execute some\u00a0\u00a0",
+      "start": 4658.98,
+      "duration": 7.83
+    },
+    {
+      "text": "statements against our database. This is for the\u00a0\nactual driver, so PostgreSQL. And in this flyway,\u00a0\u00a0",
+      "start": 4666.81,
+      "duration": 7.89
+    },
+    {
+      "text": "db is for database migrations, and you will see\u00a0\nthis in a second. So now let me simply go ahead\u00a0\u00a0",
+      "start": 4674.7,
+      "duration": 6.24
+    },
+    {
+      "text": "and open up the project tab. And then if I open\u00a0\nup the demo application, and then press play, you\u00a0\u00a0",
+      "start": 4680.94,
+      "duration": 15.31
+    },
+    {
+      "text": "should see that we have an error. And the error\u00a0\nsimply says that failed to configure data source\u00a0\u00a0",
+      "start": 4696.25,
+      "duration": 7.11
+    },
+    {
+      "text": "URL attribute is not specified, and no embedded\u00a0\ndata source could be configured. So basically,\u00a0\u00a0",
+      "start": 4703.359,
+      "duration": 7.26
+    },
+    {
+      "text": "what we need to do now is simply to create a data\u00a0\nsource, and inject the URL, username and password.\u00a0\u00a0",
+      "start": 4710.62,
+      "duration": 7.86
+    },
+    {
+      "text": "And then pretty much allow us to add an image that\u00a0\nwill allow us to connect to our database. So let\u00a0\u00a0",
+      "start": 4718.479,
+      "duration": 7.53
+    },
+    {
+      "text": "me go ahead and simply collapse this. And what we\u00a0\nneed to do first is simply go ahead and create a\u00a0\u00a0",
+      "start": 4726.01,
+      "duration": 6.6
+    },
+    {
+      "text": "new package. So package, and then simply call\u00a0\nit as data and then source. And then go ahead\u00a0\u00a0",
+      "start": 4732.609,
+      "duration": 11.7
+    },
+    {
+      "text": "and press OK. And inside of this package, let's\u00a0\ngo ahead and simply create a new class, and then\u00a0\u00a0",
+      "start": 4744.31,
+      "duration": 8.73
+    },
+    {
+      "text": "simply say, post, grass, and then data and then\u00a0\nsource. Press OK. And don't ask me again, I will\u00a0\u00a0",
+      "start": 4753.04,
+      "duration": 11.49
+    },
+    {
+      "text": "add all of this later on. So this class will be\u00a0\nserved as a configuration. So add configuration.\u00a0\u00a0",
+      "start": 4764.53,
+      "duration": 7.38
+    },
+    {
+      "text": "And what we're going to do inside of this class\u00a0\nis simply return a data source, so public,\u00a0\u00a0",
+      "start": 4771.91,
+      "duration": 8.28
+    },
+    {
+      "text": "and then it carry data source. And let's simply\u00a0\ngo ahead and name it as the current data source.\u00a0\u00a0",
+      "start": 4780.189,
+      "duration": 7.77
+    },
+    {
+      "text": "And what we're going to do here is simply return a\u00a0\ndata source of builder. And inside let's simply go\u00a0\u00a0",
+      "start": 4787.959,
+      "duration": 9.09
+    },
+    {
+      "text": "ahead and say dot and then create Then right here,\u00a0\nsimply go ahead and say, and then simply go ahead\u00a0\u00a0",
+      "start": 4797.05,
+      "duration": 6.75
+    },
+    {
+      "text": "and say dot and then type. And the type for this\u00a0\nwill be e curry data source dot and then class,\u00a0\u00a0",
+      "start": 4803.8,
+      "duration": 9.57
+    },
+    {
+      "text": "and then dot and then build. So you can see that\u00a0\nnow we have this data source. And what we need\u00a0\u00a0",
+      "start": 4813.37,
+      "duration": 8.49
+    },
+    {
+      "text": "to do is simply say add and then being. And what\u00a0\nwe need to do also is say configuration and end\u00a0\u00a0",
+      "start": 4821.859,
+      "duration": 6.901
+    },
+    {
+      "text": "our properties. And then what we're going to do\u00a0\nis simply have app dot and then data, and then\u00a0\u00a0",
+      "start": 4828.76,
+      "duration": 9.57
+    },
+    {
+      "text": "source. So, basically, we are instantiating, this\u00a0\nIkari data source as a bean. And then what we're\u00a0\u00a0",
+      "start": 4838.33,
+      "duration": 8.4
+    },
+    {
+      "text": "going to do is create some configuration file\u00a0\nthat will contain the username, URL, password,\u00a0\u00a0",
+      "start": 4846.73,
+      "duration": 5.34
+    },
+    {
+      "text": "so on and so forth. So let's go ahead and simply\u00a0\nopen up the application dot properties. And inside\u00a0\u00a0",
+      "start": 4852.07,
+      "duration": 7.05
+    },
+    {
+      "text": "of application properties, what we need to do\u00a0\nis simply do the following. So let's go ahead\u00a0\u00a0",
+      "start": 4859.12,
+      "duration": 5.94
+    },
+    {
+      "text": "and have an app and property. And inside of this\u00a0\napp property, we have data and then source. And\u00a0\u00a0",
+      "start": 4865.06,
+      "duration": 8.46
+    },
+    {
+      "text": "then inside of data source, what we need is JDBC\u00a0\ndash URL. And this will be JDBC. Colon post grass\u00a0\u00a0",
+      "start": 4873.52,
+      "duration": 11.94
+    },
+    {
+      "text": "qL colon forward slash localhost. And then the\u00a0\nport will be 5432. And then Ford slash, and then\u00a0\u00a0",
+      "start": 4885.46,
+      "duration": 15.51
+    },
+    {
+      "text": "we need to connect to a database. So we're going\u00a0\nto create a database in a second. But for now,\u00a0\u00a0",
+      "start": 4900.97,
+      "duration": 5.61
+    },
+    {
+      "text": "let's simply name this as spring and then boo. And\u00a0\nthen dash and then post grass dashDB. long name,\u00a0\u00a0",
+      "start": 4906.58,
+      "duration": 12.96
+    },
+    {
+      "text": "but you get the point. So now we need a username.\u00a0\nSo the default username that ships with Postgres,\u00a0\u00a0",
+      "start": 4919.54,
+      "duration": 6.57
+    },
+    {
+      "text": "it's called post press, we need the password.\u00a0\nSo password. And remember, the password that\u00a0\u00a0",
+      "start": 4926.11,
+      "duration": 6.87
+    },
+    {
+      "text": "we chose was password. And we can also define a\u00a0\npool size. So basically, this is the number of\u00a0\u00a0",
+      "start": 4932.98,
+      "duration": 9.96
+    },
+    {
+      "text": "connections that we can have actively, instead of\u00a0\nhaving to create a new connection to the database,\u00a0\u00a0",
+      "start": 4942.94,
+      "duration": 7.08
+    },
+    {
+      "text": "every time that we want to execute a query,\u00a0\nevery time we want to execute a query against our\u00a0\u00a0",
+      "start": 4950.02,
+      "duration": 6.54
+    },
+    {
+      "text": "database. So simply go ahead and add 30. And that\u00a0\nshould be it. So you can see that we have App Data\u00a0\u00a0",
+      "start": 4956.56,
+      "duration": 7.879
+    },
+    {
+      "text": "Source. And inside of this data source package,\u00a0\nwe have this Postgres data source. And basically,\u00a0\u00a0",
+      "start": 4964.439,
+      "duration": 7.65
+    },
+    {
+      "text": "it's just grabbing all the dependencies from\u00a0\nthis app, and then data source. So just let me\u00a0\u00a0",
+      "start": 4972.09,
+      "duration": 8.01
+    },
+    {
+      "text": "go ahead and start this because I want you to see\u00a0\nthe errors, and you see exactly what is going on.\u00a0\u00a0",
+      "start": 4980.1,
+      "duration": 4.83
+    },
+    {
+      "text": "So if I start the application. There we go. So now\u00a0\nit says that cannot find migrations in location,\u00a0\u00a0",
+      "start": 4984.93,
+      "duration": 13.14
+    },
+    {
+      "text": "class, path, db, and then migration. So what\u00a0\nwe need to do is to create a folder called dB,\u00a0\u00a0",
+      "start": 4998.07,
+      "duration": 9.3
+    },
+    {
+      "text": "and then another one called migrations and then\u00a0\nhave our database migrations inside it. So what\u00a0\u00a0",
+      "start": 5007.37,
+      "duration": 8.01
+    },
+    {
+      "text": "flow and this is basically flyweight, right? So\u00a0\nflyway allows us to manage our database schema\u00a0\u00a0",
+      "start": 5015.379,
+      "duration": 6.9
+    },
+    {
+      "text": "as we evolve. So go ahead and pretty much\u00a0\njust learn about flyweight, right here. So\u00a0\u00a0",
+      "start": 5022.28,
+      "duration": 6.69
+    },
+    {
+      "text": "flyway. And basically, you can read through the\u00a0\ndocumentation, but it is straightforward. So just\u00a0\u00a0",
+      "start": 5028.97,
+      "duration": 8.49
+    },
+    {
+      "text": "follow along and you will understand exactly\u00a0\nwhat I'm doing. So if I close Oh, actually, I\u00a0\u00a0",
+      "start": 5037.459,
+      "duration": 5.82
+    },
+    {
+      "text": "just have to keep that open. So if I go ahead and\u00a0\nsimply close this or actually clear that and then\u00a0\u00a0",
+      "start": 5043.28,
+      "duration": 9.21
+    },
+    {
+      "text": "I've got this terminal right here. So I'm going\u00a0\nto open this terminal. And if I do pwd, you can\u00a0\u00a0",
+      "start": 5052.49,
+      "duration": 6.96
+    },
+    {
+      "text": "see that I'm inside of desktop Spring Boot YouTube\u00a0\nCrash Course. So what I'm going to do is simply CD\u00a0\u00a0",
+      "start": 5059.45,
+      "duration": 7.41
+    },
+    {
+      "text": "into SRC, and then main and then inside of core\u00a0\nresources. So inside let me go ahead and make a\u00a0\u00a0",
+      "start": 5066.86,
+      "duration": 9.39
+    },
+    {
+      "text": "folder. So make and then there. And what I need\u00a0\nis dB, CD into dB, and then make another folder.\u00a0\u00a0",
+      "start": 5076.25,
+      "duration": 11.22
+    },
+    {
+      "text": "So make dir and then migrations. There we go.\u00a0\nEnter. And basically, you could simply come here\u00a0\u00a0",
+      "start": 5087.47,
+      "duration": 17.28
+    },
+    {
+      "text": "and pretty much just right click, and a new, and\u00a0\nthen directory, and then DB dot migrations. But\u00a0\u00a0",
+      "start": 5104.75,
+      "duration": 6.84
+    },
+    {
+      "text": "I prefer to use terminal. And you should also get\u00a0\nused to it. So inside of dB migrations, let's go\u00a0\u00a0",
+      "start": 5111.59,
+      "duration": 6.72
+    },
+    {
+      "text": "ahead and create a file. And this file will be as\u00a0\nfollows. So version one, underscore, underscore,\u00a0\u00a0",
+      "start": 5118.31,
+      "duration": 8.76
+    },
+    {
+      "text": "and then person, table dot SQL. So make sure\u00a0\nthat this is as follows. Because otherwise he\u00a0\u00a0",
+      "start": 5127.07,
+      "duration": 10.53
+    },
+    {
+      "text": "won't work. So version one, underscore, underscore\u00a0\nperson, table dot SQL, enter. Now, let me ignore\u00a0\u00a0",
+      "start": 5137.6,
+      "duration": 8.61
+    },
+    {
+      "text": "this extension. So this is where we can write\u00a0\nsome SQL. So let's go ahead and simply create\u00a0\u00a0",
+      "start": 5146.21,
+      "duration": 5.55
+    },
+    {
+      "text": "table person. And then inside of this person, we\u00a0\nhave an ID. So Id, and this is of type EU ID. And\u00a0\u00a0",
+      "start": 5151.76,
+      "duration": 10.26
+    },
+    {
+      "text": "then this will be not and then no, primary, and\u00a0\nthen key. And then we also have, so if I open\u00a0\u00a0",
+      "start": 5162.02,
+      "duration": 8.61
+    },
+    {
+      "text": "up the person class, we have the actual name. So\u00a0\nif I go back, so this will be name. And then this\u00a0\u00a0",
+      "start": 5170.63,
+      "duration": 9.57
+    },
+    {
+      "text": "is a VAR, char. So let's go ahead and simply\u00a0\nadd 100. Not Know. So this is enough. So now\u00a0\u00a0",
+      "start": 5180.2,
+      "duration": 11.25
+    },
+    {
+      "text": "we have a table called person with the following\u00a0\ncolumns ID and Name. So what I need to do now is\u00a0\u00a0",
+      "start": 5191.45,
+      "duration": 8.04
+    },
+    {
+      "text": "actually go ahead and create our database. So if\u00a0\nI open up the applications, or yamo, so remember,\u00a0\u00a0",
+      "start": 5199.49,
+      "duration": 7.83
+    },
+    {
+      "text": "so right here, we have this database called Spring\u00a0\nBoot, Postgres dash dB. So you can get a better\u00a0\u00a0",
+      "start": 5207.32,
+      "duration": 7.17
+    },
+    {
+      "text": "name. But you know, I'm just giving this name so\u00a0\nthat you know exactly what we're doing. So what we\u00a0\u00a0",
+      "start": 5214.49,
+      "duration": 6.21
+    },
+    {
+      "text": "need to do now is actually, so if I open up the\u00a0\nterminal, and this is where I've got, you know,\u00a0\u00a0",
+      "start": 5220.7,
+      "duration": 8.16
+    },
+    {
+      "text": "I've typed some Docker commands. And you saw that\u00a0\nhow we pretty much just launched this container,\u00a0\u00a0",
+      "start": 5228.86,
+      "duration": 5.61
+    },
+    {
+      "text": "which is running and also exposing this port. So\u00a0\n5432. So this is the port that we are connecting,\u00a0\u00a0",
+      "start": 5234.47,
+      "duration": 6.96
+    },
+    {
+      "text": "right, so localhost 5432. So let's actually go\u00a0\nahead and bash into this container and create\u00a0\u00a0",
+      "start": 5241.43,
+      "duration": 8.7
+    },
+    {
+      "text": "a database. So simply go ahead and say Docker.\u00a0\nAnd then exec, and then dash, and then it for\u00a0\u00a0",
+      "start": 5250.13,
+      "duration": 9.69
+    },
+    {
+      "text": "interactive. And then what we want is actually,\u00a0\nif I grab this container ID, and then simply say,\u00a0\u00a0",
+      "start": 5259.82,
+      "duration": 8.85
+    },
+    {
+      "text": "bin, forward slash, and then bash, Enter. And you\u00a0\ncan see that now we are inside of that box, or\u00a0\u00a0",
+      "start": 5268.67,
+      "duration": 8.04
+    },
+    {
+      "text": "actually. And you can see that now we are inside\u00a0\nof this container right here, which we can simply\u00a0\u00a0",
+      "start": 5276.71,
+      "duration": 8.19
+    },
+    {
+      "text": "now run some commands. So go ahead and simply\u00a0\nsay p SQL. And you can see that we have p SQL\u00a0\u00a0",
+      "start": 5284.9,
+      "duration": 8.58
+    },
+    {
+      "text": "working. And now we can write some p SQL commands.\u00a0\nAgain, if you have missed my course on p SQL,\u00a0\u00a0",
+      "start": 5293.48,
+      "duration": 8.76
+    },
+    {
+      "text": "or actually Postgres, so on my website, so this is\u00a0\nwhere I teach everything that you see me typing.\u00a0\u00a0",
+      "start": 5302.24,
+      "duration": 7.47
+    },
+    {
+      "text": "And to be honest, you should learn Postgres. It's\u00a0\namazing. And a lot of companies are using it. And\u00a0\u00a0",
+      "start": 5309.71,
+      "duration": 6.96
+    },
+    {
+      "text": "you can also use it for your personal project. So\u00a0\nlet me go ahead and simply go back to my terminal,\u00a0\u00a0",
+      "start": 5316.67,
+      "duration": 5.37
+    },
+    {
+      "text": "and simply go ahead and say p SQL, dash, and then\u00a0\ncapital U, for post grass. So remember, so this is\u00a0\u00a0",
+      "start": 5322.04,
+      "duration": 11.4
+    },
+    {
+      "text": "the actual username, and then enter. And there we\u00a0\ngo. So you can see that now we are inside. So if I\u00a0\u00a0",
+      "start": 5333.44,
+      "duration": 11.37
+    },
+    {
+      "text": "pretty much type backslash, and then l. So if I\u00a0\nclear the screen, backslash L, you can see that\u00a0\u00a0",
+      "start": 5344.81,
+      "duration": 9.15
+    },
+    {
+      "text": "I do have three databases. So you can see a list\u00a0\nof databases, we have Postgres template zero and\u00a0\u00a0",
+      "start": 5353.96,
+      "duration": 7.7
+    },
+    {
+      "text": "template one. So let's go ahead and create a new\u00a0\ndatabase with this main. So let me grab this. And\u00a0\u00a0",
+      "start": 5361.66,
+      "duration": 6.87
+    },
+    {
+      "text": "then if I tried to create So, caps, so create\u00a0\ntable or actually database and then paste the\u00a0\u00a0",
+      "start": 5368.53,
+      "duration": 12.42
+    },
+    {
+      "text": "name and that with semicolon, enter. Oh, okay. So\u00a0\nwe cannot have dash. So let me simply pretty much\u00a0\u00a0",
+      "start": 5380.95,
+      "duration": 13.17
+    },
+    {
+      "text": "rename this to demo dB. Right? So demo And then\u00a0\ndB, Enter. And you can see that worked backslash\u00a0\u00a0",
+      "start": 5394.12,
+      "duration": 12.78
+    },
+    {
+      "text": "L. And we have demo DB right here. So let's go\u00a0\nback to IntelliJ. And let's simply rename this\u00a0\u00a0",
+      "start": 5406.9,
+      "duration": 9.39
+    },
+    {
+      "text": "to demo dB. And now all we need to do is actually\u00a0\nconnect to this database. So let me connect\u00a0\u00a0",
+      "start": 5416.29,
+      "duration": 10.23
+    },
+    {
+      "text": "inside. So backslash, C, and then demo dB, Enter.\u00a0\nAnd you can see that I'm connected to demo dB. So\u00a0\u00a0",
+      "start": 5426.52,
+      "duration": 8.79
+    },
+    {
+      "text": "if I do backslash, and then D, so to describe what\u00a0\nwe have in here, so backslash, D, we haven't got\u00a0\u00a0",
+      "start": 5435.31,
+      "duration": 8.43
+    },
+    {
+      "text": "anything backslash dt, you can see that there is\u00a0\nno relations. So these are everything. And then\u00a0\u00a0",
+      "start": 5443.74,
+      "duration": 7.17
+    },
+    {
+      "text": "dt is for tables only. So now what I'm going to\u00a0\ndo is go back to IntelliJ. And let's go ahead and\u00a0\u00a0",
+      "start": 5450.91,
+      "duration": 9.42
+    },
+    {
+      "text": "simply start our application. So let's actually\u00a0\ngo ahead and click on this icon right here,\u00a0\u00a0",
+      "start": 5460.33,
+      "duration": 6.09
+    },
+    {
+      "text": "edit configurations. And let's go ahead and simply\u00a0\nsay that we only want one single single instance\u00a0\u00a0",
+      "start": 5466.42,
+      "duration": 7.35
+    },
+    {
+      "text": "running at a time. So if you press play multiple\u00a0\ntimes, it means that you will only get the same\u00a0\u00a0",
+      "start": 5473.77,
+      "duration": 8.91
+    },
+    {
+      "text": "process and not get two processes. And then you\u00a0\nget like one error saying that the port is already\u00a0\u00a0",
+      "start": 5482.68,
+      "duration": 6.48
+    },
+    {
+      "text": "in use, so we don't wander. So go ahead and simply\u00a0\nnow play. And we have an error, and it says cannot\u00a0\u00a0",
+      "start": 5489.16,
+      "duration": 10.49
+    },
+    {
+      "text": "find migrations in classpath DB migration. And\u00a0\nthus, because I've misspelled migration, I've\u00a0\u00a0",
+      "start": 5499.65,
+      "duration": 9.69
+    },
+    {
+      "text": "typed migrations instead of migration. So just let\u00a0\nme rename that. So migration, and then refactor,\u00a0\u00a0",
+      "start": 5509.34,
+      "duration": 7.29
+    },
+    {
+      "text": "there we go, and install the application. And\u00a0\nthere we go. So you can see that everything\u00a0\u00a0",
+      "start": 5516.63,
+      "duration": 8.76
+    },
+    {
+      "text": "started fine. And basically right here, you can\u00a0\nsee that we have a curry pool started and then\u00a0\u00a0",
+      "start": 5525.39,
+      "duration": 8.4
+    },
+    {
+      "text": "completed. And then we have database demo database\u00a0\nright here. And you can see that we have migrating\u00a0\u00a0",
+      "start": 5533.79,
+      "duration": 10.53
+    },
+    {
+      "text": "schema. So person tables. So basically, that was\u00a0\nexecuted. So our command was executed correctly.\u00a0\u00a0",
+      "start": 5544.32,
+      "duration": 6.0
+    },
+    {
+      "text": "And you can see that the migration was applied.\u00a0\nAnd now we have the server running on port 8080,\u00a0\u00a0",
+      "start": 5550.32,
+      "duration": 8.46
+    },
+    {
+      "text": "which is awesome. So now, so if I pretty much go\u00a0\nback to my terminal. So I just want to show you\u00a0\u00a0",
+      "start": 5558.78,
+      "duration": 8.37
+    },
+    {
+      "text": "something first. So remember, previously, we\u00a0\ntype backslash, D, and backslash dt. And that\u00a0\u00a0",
+      "start": 5567.15,
+      "duration": 6.3
+    },
+    {
+      "text": "wasn't working. Well actually, it was working,\u00a0\nbut we didn't have any relations. So if I type\u00a0\u00a0",
+      "start": 5573.45,
+      "duration": 5.61
+    },
+    {
+      "text": "the same command, so backslash d t, you can see\u00a0\nthat now we have two tables. So this one is for\u00a0\u00a0",
+      "start": 5579.06,
+      "duration": 9.75
+    },
+    {
+      "text": "flyway specific, which you shouldn't care at\u00a0\nthis point. But you can see that we have this\u00a0\u00a0",
+      "start": 5588.81,
+      "duration": 5.58
+    },
+    {
+      "text": "table right here called person. And if I go ahead\u00a0\nand describe a person, so backslash d ln person,\u00a0\u00a0",
+      "start": 5594.39,
+      "duration": 7.98
+    },
+    {
+      "text": "you can see that we have this table called person\u00a0\ninside of the public schema. And then the ID is\u00a0\u00a0",
+      "start": 5602.37,
+      "duration": 9.0
+    },
+    {
+      "text": "of type you will not know. And then we also have\u00a0\nname, and then it's a character varying. And then\u00a0\u00a0",
+      "start": 5611.37,
+      "duration": 7.38
+    },
+    {
+      "text": "this is 100. So this is the length. And it's\u00a0\nalso not no, and this is awesome. So if I go\u00a0\u00a0",
+      "start": 5618.75,
+      "duration": 7.64
+    },
+    {
+      "text": "ahead and simply say select, and then start from\u00a0\nand then person and with semicolon. And you can\u00a0\u00a0",
+      "start": 5626.39,
+      "duration": 9.24
+    },
+    {
+      "text": "see that we have zero rows. So let's go ahead and\u00a0\nsimply insert someone. So because I know I need to\u00a0\u00a0",
+      "start": 5635.63,
+      "duration": 8.61
+    },
+    {
+      "text": "install an extension to be able to to generate the\u00a0\nJew IDs and also I cover this on my free course,\u00a0\u00a0",
+      "start": 5644.24,
+      "duration": 9.15
+    },
+    {
+      "text": "I need to install an extension. So what I want to\u00a0\ndo basically is this, so select and then you ID\u00a0\u00a0",
+      "start": 5653.39,
+      "duration": 7.56
+    },
+    {
+      "text": "and then generate and then v4 as a function. And\u00a0\nyou can see that no function matches. So what we\u00a0\u00a0",
+      "start": 5660.95,
+      "duration": 11.82
+    },
+    {
+      "text": "need to do is create extension. And then this will\u00a0\nbe u ID. Dash o s SP. So w ID dash o s SP and now\u00a0\u00a0",
+      "start": 5672.771,
+      "duration": 16.08
+    },
+    {
+      "text": "it's semicolon. And you can see that worked. Now\u00a0\nif I pretty much select you with generate vision\u00a0\u00a0",
+      "start": 5688.85,
+      "duration": 7.17
+    },
+    {
+      "text": "for and you can see that now we can generate you\u00a0\nIt's so If I go ahead and simply say insert, into,\u00a0\u00a0",
+      "start": 5696.021,
+      "duration": 6.69
+    },
+    {
+      "text": "and then person. And then we have ID, and a name,\u00a0\nand then values. And then we want to generate a u\u00a0\u00a0",
+      "start": 5702.71,
+      "duration": 15.45
+    },
+    {
+      "text": "ID. So generate, and then v4, and then the actual\u00a0\nname. So let's simply say that this is Maria,\u00a0\u00a0",
+      "start": 5718.16,
+      "duration": 9.96
+    },
+    {
+      "text": "and then Jones. And then end with parentheses,\u00a0\nand enter. You can see that Maria Jones does not\u00a0\u00a0",
+      "start": 5728.12,
+      "duration": 14.52
+    },
+    {
+      "text": "exist. And last, because that has to be single\u00a0\nquotes, and not double quotes. So Marie Jones,\u00a0\u00a0",
+      "start": 5742.64,
+      "duration": 6.93
+    },
+    {
+      "text": "like that, enter, and you can see that worked.\u00a0\nSo let me go ahead and add Tom, and then Smith,\u00a0\u00a0",
+      "start": 5749.57,
+      "duration": 8.8
+    },
+    {
+      "text": "enter. Now if I select star from person, you\u00a0\ncan see that we have two people inside of our\u00a0\u00a0",
+      "start": 5758.371,
+      "duration": 9.84
+    },
+    {
+      "text": "database. And this is awesome. So we've managed to\u00a0\nconnect to our database using Spring Boot. And we\u00a0\u00a0",
+      "start": 5768.21,
+      "duration": 9.3
+    },
+    {
+      "text": "have a database up and running with a table. And\u00a0\nnow what we need to do really is just write some\u00a0\u00a0",
+      "start": 5777.51,
+      "duration": 8.67
+    },
+    {
+      "text": "code to retrieve data from our database using\u00a0\nSpring Boot. Oh, actually, we're actually using\u00a0\u00a0",
+      "start": 5786.18,
+      "duration": 7.23
+    },
+    {
+      "text": "Java and Spring Boot and their API basically. So\u00a0\nlet me go ahead and collapse this, and inside of\u00a0\u00a0",
+      "start": 5793.41,
+      "duration": 7.8
+    },
+    {
+      "text": "the person data access service. So let's go ahead\u00a0\nand write some code that will retrieve as everyone\u00a0\u00a0",
+      "start": 5801.21,
+      "duration": 6.78
+    },
+    {
+      "text": "from our database. So what we need to do is to\u00a0\nuse this class right here, so private, final,\u00a0\u00a0",
+      "start": 5807.99,
+      "duration": 8.7
+    },
+    {
+      "text": "and then JDBC template. So what we're going to do\u00a0\nis add this to constructor, and then auto wire. So\u00a0\u00a0",
+      "start": 5816.69,
+      "duration": 10.02
+    },
+    {
+      "text": "this is dependency injection, we don't have to\u00a0\ndo anything spring, no Spring Boot knows how to\u00a0\u00a0",
+      "start": 5826.71,
+      "duration": 6.24
+    },
+    {
+      "text": "initialize correctly this class for us, so that we\u00a0\ncan write some code against our database. So now,\u00a0\u00a0",
+      "start": 5832.95,
+      "duration": 8.55
+    },
+    {
+      "text": "instead of saying select all people, and then\u00a0\nreturn a list, so basically this fake list,\u00a0\u00a0",
+      "start": 5841.5,
+      "duration": 7.89
+    },
+    {
+      "text": "what we're going to do is use JDBC template API.\u00a0\nSo simply go ahead and say JDBC template dot,\u00a0\u00a0",
+      "start": 5849.391,
+      "duration": 8.25
+    },
+    {
+      "text": "and you can see that they have various methods. So\u00a0\nthe one that we want is query. So we want to query\u00a0\u00a0",
+      "start": 5857.641,
+      "duration": 7.68
+    },
+    {
+      "text": "and the query takes two things. So we can pass\u00a0\ns, so we can pass an SQL statement. And then we\u00a0\u00a0",
+      "start": 5865.32,
+      "duration": 10.05
+    },
+    {
+      "text": "have to pass a row mapper. So basically, the row\u00a0\nmapper is how we take the values that we retrieve\u00a0\u00a0",
+      "start": 5875.371,
+      "duration": 7.23
+    },
+    {
+      "text": "from our database, and then transform that into a\u00a0\nJava object. So let me go ahead and simply simply\u00a0\u00a0",
+      "start": 5882.601,
+      "duration": 9.919
+    },
+    {
+      "text": "define a string. So string, and let's go ahead\u00a0\nand make this final, not needed, but why not.\u00a0\u00a0",
+      "start": 5892.52,
+      "duration": 6.99
+    },
+    {
+      "text": "So SQL equals to select. So basically, the same\u00a0\nthing that we had, so select name, or actually,\u00a0\u00a0",
+      "start": 5899.51,
+      "duration": 9.42
+    },
+    {
+      "text": "this is ID, name. And then from and then person,\u00a0\nnot the same. So previously, we simply said select\u00a0\u00a0",
+      "start": 5908.93,
+      "duration": 9.51
+    },
+    {
+      "text": "star. So right here, so select star, so select,\u00a0\nand then Id, name from person. And this is the\u00a0\u00a0",
+      "start": 5918.44,
+      "duration": 12.45
+    },
+    {
+      "text": "same thing. So I prefer to use the actual column\u00a0\nnames instead of the instead of star. So now let's\u00a0\u00a0",
+      "start": 5930.89,
+      "duration": 8.19
+    },
+    {
+      "text": "go ahead and simply pass the SQL query. So SQL,\u00a0\nand now we have to pass this row mapper. So this\u00a0\u00a0",
+      "start": 5939.08,
+      "duration": 10.02
+    },
+    {
+      "text": "row mapper is a lambda that has access to the\u00a0\nresult set to the result set, as well as the\u00a0\u00a0",
+      "start": 5949.1,
+      "duration": 6.33
+    },
+    {
+      "text": "index. So what we're going to do inside here, so\u00a0\nlet's simply go ahead and say return. And then\u00a0\u00a0",
+      "start": 5955.43,
+      "duration": 9.9
+    },
+    {
+      "text": "we need to return a person object. So person,\u00a0\nso this is our model, and inside of our person,\u00a0\u00a0",
+      "start": 5965.33,
+      "duration": 7.62
+    },
+    {
+      "text": "we need to pass what we need to pass the uod.\u00a0\nSo they should be new person, just like that.\u00a0\u00a0",
+      "start": 5972.95,
+      "duration": 8.58
+    },
+    {
+      "text": "So inside you can see that we have to pass a u\u00a0\nID and also a name. So inside of the result set,\u00a0\u00a0",
+      "start": 5981.53,
+      "duration": 7.14
+    },
+    {
+      "text": "we can get the string so get string, and then you\u00a0\ncan see that we can pass the column label. So I\u00a0\u00a0",
+      "start": 5988.67,
+      "duration": 8.28
+    },
+    {
+      "text": "know the column label is so basically ad. And also\u00a0\nwe can get the actual name. So resolve set dot,\u00a0\u00a0",
+      "start": 5996.95,
+      "duration": 9.96
+    },
+    {
+      "text": "and then get string. And then this will be\u00a0\nnamed. So if I put this this on a new line,\u00a0\u00a0",
+      "start": 6006.91,
+      "duration": 6.06
+    },
+    {
+      "text": "and you can see exactly what we're doing. So right\u00a0\nhere, you can see that we have an error. And this\u00a0\u00a0",
+      "start": 6012.97,
+      "duration": 6.51
+    },
+    {
+      "text": "is because this result set Daguerre string\u00a0\nis a string basically. And what we need is\u00a0\u00a0",
+      "start": 6019.48,
+      "duration": 6.39
+    },
+    {
+      "text": "a unit type. So let's simply go ahead you ID and\u00a0\nthen from string. And then we need that. So that\u00a0\u00a0",
+      "start": 6025.87,
+      "duration": 9.24
+    },
+    {
+      "text": "will work. So you can see that now this works,\u00a0\nlet's end with semicolon. And what I like to do\u00a0\u00a0",
+      "start": 6035.11,
+      "duration": 8.13
+    },
+    {
+      "text": "is actually to extract this way variable. So all\u00a0\nof that actually. And then this will be ID. And\u00a0\u00a0",
+      "start": 6043.24,
+      "duration": 6.96
+    },
+    {
+      "text": "then this will be name, so you see exactly what's\u00a0\nhappening. And we can remove that. And also that,\u00a0\u00a0",
+      "start": 6050.2,
+      "duration": 10.23
+    },
+    {
+      "text": "and then that and then format everything. So\u00a0\nnow I don't need to return the list of pretty\u00a0\u00a0",
+      "start": 6060.43,
+      "duration": 9.51
+    },
+    {
+      "text": "much just fake people. So this from Postgres\u00a0\nDB is not named, and we are retrieving from\u00a0\u00a0",
+      "start": 6069.94,
+      "duration": 6.54
+    },
+    {
+      "text": "a database. So you can see that I still have an\u00a0\nerror. And this returns a list of people, right.\u00a0\u00a0",
+      "start": 6076.48,
+      "duration": 9.27
+    },
+    {
+      "text": "So you can see that it's a list of people. So I\u00a0\ncan either say return, and then people whoops,\u00a0\u00a0",
+      "start": 6085.75,
+      "duration": 9.39
+    },
+    {
+      "text": "so people just like that. Or I can simply return\u00a0\nthat in line, so refactor. And there you go. So\u00a0\u00a0",
+      "start": 6095.14,
+      "duration": 10.56
+    },
+    {
+      "text": "you can see that I'm returning that in line,\u00a0\nwhich is awesome. So this is it. So if I now\u00a0\u00a0",
+      "start": 6105.7,
+      "duration": 8.04
+    },
+    {
+      "text": "restart the application. So let me go ahead and\u00a0\nsimply say stop, and we run. There we go. It's\u00a0\u00a0",
+      "start": 6113.74,
+      "duration": 10.32
+    },
+    {
+      "text": "up and running. And if I open up Chrome, and\u00a0\nthen remember, so right here, we previously add\u00a0\u00a0",
+      "start": 6124.06,
+      "duration": 9.21
+    },
+    {
+      "text": "an empty list. And this is because he was coming\u00a0\nfrom our fake database. So now, if I refresh this,\u00a0\u00a0",
+      "start": 6133.27,
+      "duration": 9.0
+    },
+    {
+      "text": "there we go. So you can see that now, this is\u00a0\ncoming from our database. And this is awesome,\u00a0\u00a0",
+      "start": 6142.27,
+      "duration": 7.83
+    },
+    {
+      "text": "guys. So you can see the power of Spring Boot.\u00a0\nBasically, you can just write code, you know very\u00a0\u00a0",
+      "start": 6150.1,
+      "duration": 7.17
+    },
+    {
+      "text": "fast, and they give you these tools so that you\u00a0\ncan focus on writing what matters instead of you\u00a0\u00a0",
+      "start": 6157.27,
+      "duration": 5.76
+    },
+    {
+      "text": "having to configure things. So there we go. So let\u00a0\nme go ahead and simply add someone else into this\u00a0\u00a0",
+      "start": 6163.03,
+      "duration": 7.56
+    },
+    {
+      "text": "table. So let's go ahead and simply, say, Tomcat,\u00a0\nwe're actually not Tomcat. Let's simply say, Anna,\u00a0\u00a0",
+      "start": 6170.59,
+      "duration": 10.71
+    },
+    {
+      "text": "and then Jamil and an editor. So if I refresh\u00a0\nthis, you can see that now we have Anna Jamil.\u00a0\u00a0",
+      "start": 6181.3,
+      "duration": 13.05
+    },
+    {
+      "text": "So there we go. If I collapse this, you can see\u00a0\nthat this is only one implementation of our API,\u00a0\u00a0",
+      "start": 6194.35,
+      "duration": 11.55
+    },
+    {
+      "text": "right? So we have a bunch of other methods. So\u00a0\nselect person by ID, you actually let's go ahead\u00a0\u00a0",
+      "start": 6205.9,
+      "duration": 5.79
+    },
+    {
+      "text": "and implement this one quickly. So you see exactly\u00a0\nhow this is done. So what you want is to pass,\u00a0\u00a0",
+      "start": 6211.69,
+      "duration": 7.2
+    },
+    {
+      "text": "or actually select ID name from person. And then\u00a0\nhere you can see where in an ID equals to question\u00a0\u00a0",
+      "start": 6218.89,
+      "duration": 10.38
+    },
+    {
+      "text": "mark. And then what you want is to take the exact\u00a0\nsame thing here, and then simply return that back\u00a0\u00a0",
+      "start": 6229.27,
+      "duration": 8.79
+    },
+    {
+      "text": "instead of query because query it returns you a\u00a0\nlist, what you want is query for and an object.\u00a0\u00a0",
+      "start": 6238.06,
+      "duration": 7.77
+    },
+    {
+      "text": "And query for object takes the SQL. But we also\u00a0\nneed to pass the arguments. So new object, so this\u00a0\u00a0",
+      "start": 6245.83,
+      "duration": 10.65
+    },
+    {
+      "text": "must be an array. So just like that, and you can\u00a0\nsee that So currently, this is empty, right? But I\u00a0\u00a0",
+      "start": 6256.48,
+      "duration": 10.08
+    },
+    {
+      "text": "need to pass this ID that comes from the client.\u00a0\nSo Id and then this, let's rename this because\u00a0\u00a0",
+      "start": 6266.56,
+      "duration": 8.19
+    },
+    {
+      "text": "it's already in scope. So person, and then ID. And\u00a0\nlet's rename that to person ID as well. Just like\u00a0\u00a0",
+      "start": 6274.75,
+      "duration": 8.04
+    },
+    {
+      "text": "that, and let's actually change this. So this will\u00a0\nbe a person, right? But what we want really is to\u00a0\u00a0",
+      "start": 6282.79,
+      "duration": 10.24
+    },
+    {
+      "text": "return so return optional.of nullable, because\u00a0\nthat can be no Then pass person, just like that.\u00a0\u00a0",
+      "start": 6293.03,
+      "duration": 9.51
+    },
+    {
+      "text": "So basically, it's the same thing. But we have\u00a0\nthis question mark, and then query for object,\u00a0\u00a0",
+      "start": 6302.54,
+      "duration": 7.5
+    },
+    {
+      "text": "we pass the ID right here. So if I put this on a\u00a0\nnew line, so you can see exactly what we're doing.\u00a0\u00a0",
+      "start": 6310.04,
+      "duration": 6.12
+    },
+    {
+      "text": "So in that, that, so we passed the SQL, the ID.\u00a0\nAnd basically, if you had more item arguments,\u00a0\u00a0",
+      "start": 6316.16,
+      "duration": 9.6
+    },
+    {
+      "text": "you'd simply pass him right here. So we have the\u00a0\nID, and then this is the row mapper, as you saw\u00a0\u00a0",
+      "start": 6325.76,
+      "duration": 5.67
+    },
+    {
+      "text": "before, so right here. And then we simply return\u00a0\nthe optional of nullable of person, because,\u00a0\u00a0",
+      "start": 6331.43,
+      "duration": 6.12
+    },
+    {
+      "text": "you know, we might not find a student with a\u00a0\ngiven ID. So if I restart this, and then open\u00a0\u00a0",
+      "start": 6337.55,
+      "duration": 11.76
+    },
+    {
+      "text": "up Chrome. So if I refresh, you can see that this\u00a0\nstill works. But you find out take this ID, and\u00a0\u00a0",
+      "start": 6349.31,
+      "duration": 9.03
+    },
+    {
+      "text": "then pretty much to Ford slash and then Id remove\u00a0\nthe quotes there, Enter. And you can see that now\u00a0\u00a0",
+      "start": 6358.34,
+      "duration": 9.93
+    },
+    {
+      "text": "we only get one person. And this is awesome. So\u00a0\nthere we go. So you can see that we managed to\u00a0\u00a0",
+      "start": 6368.27,
+      "duration": 8.46
+    },
+    {
+      "text": "connect to a database using Docker, Postgres,\u00a0\nflyway, spring JDBC. And you can see that this\u00a0\u00a0",
+      "start": 6376.73,
+      "duration": 9.93
+    },
+    {
+      "text": "was pretty much, you know, very straightforward.\u00a0\nAnd we even managed to use a carry. So I didn't\u00a0\u00a0",
+      "start": 6386.66,
+      "duration": 4.8
+    },
+    {
+      "text": "even explain what you carry was, but you carry is\u00a0\nthe actual recommended data. So if I you should be\u00a0\u00a0",
+      "start": 6391.46,
+      "duration": 7.05
+    },
+    {
+      "text": "using for a Spring Boot, because it's very fast,\u00a0\nreliable. And yeah, it's just one of the best\u00a0\u00a0",
+      "start": 6398.51,
+      "duration": 7.2
+    },
+    {
+      "text": "ones out there. So there we go, guys, if you have\u00a0\nany questions on this, and basically, I'm gonna\u00a0\u00a0",
+      "start": 6405.71,
+      "duration": 7.8
+    },
+    {
+      "text": "let you implement the rest of the logic. So insert\u00a0\nperson, the same with delete, and then update. But\u00a0\u00a0",
+      "start": 6413.51,
+      "duration": 9.76
+    },
+    {
+      "text": "basically, it is straightforward using some SQL.\u00a0\nSo go ahead and pretty much just subscribe to my\u00a0\u00a0",
+      "start": 6423.27,
+      "duration": 7.83
+    },
+    {
+      "text": "channel to get more videos like this, if you want\u00a0\nto learn more about all of this and more. So I've\u00a0\u00a0",
+      "start": 6431.1,
+      "duration": 6.42
+    },
+    {
+      "text": "got a Spring Boot full stack, web development\u00a0\ncourse where I teach all of this and a lot\u00a0\u00a0",
+      "start": 6437.52,
+      "duration": 6.84
+    },
+    {
+      "text": "more. And also creating user interface for this\u00a0\nusing react, reacts and hooks. And pretty much,\u00a0\u00a0",
+      "start": 6444.36,
+      "duration": 7.86
+    },
+    {
+      "text": "it's a lot of content packed into one course where\u00a0\nI'm pretty sure that once you learn that you will\u00a0\u00a0",
+      "start": 6452.22,
+      "duration": 7.86
+    },
+    {
+      "text": "be able to build applications on your own. And\u00a0\nalso apply for jobs because a lot of companies\u00a0\u00a0",
+      "start": 6460.08,
+      "duration": 6.48
+    },
+    {
+      "text": "are looking for a Spring Boot developers or, you\u00a0\nknow, Java developers. But Spring Boot is used\u00a0\u00a0",
+      "start": 6466.56,
+      "duration": 6.93
+    },
+    {
+      "text": "quite a lot in the industry. And once you know\u00a0\nall of these skills, so dependency injection,\u00a0\u00a0",
+      "start": 6473.49,
+      "duration": 5.73
+    },
+    {
+      "text": "connecting to databases, writing tests, writing\u00a0\nintegration tests, writing user interface for it,\u00a0\u00a0",
+      "start": 6479.22,
+      "duration": 7.08
+    },
+    {
+      "text": "I'm pretty sure that you will be able to get a\u00a0\njob. Okie dokie. As you saw throughout this crash\u00a0\u00a0",
+      "start": 6486.3,
+      "duration": 8.01
+    },
+    {
+      "text": "course, springboard is amazing. So we really just\u00a0\nscratched the surface. And the next step for you\u00a0\u00a0",
+      "start": 6494.31,
+      "duration": 7.74
+    },
+    {
+      "text": "is to check out my full stack web development,\u00a0\nSpring Boot and react. And in that course,\u00a0\u00a0",
+      "start": 6502.05,
+      "duration": 7.86
+    },
+    {
+      "text": "I'm going to teach you everything you need\u00a0\nto know about Spring Boot. So we're going to\u00a0\u00a0",
+      "start": 6509.91,
+      "duration": 4.53
+    },
+    {
+      "text": "cover essential topics that you need to know as\u00a0\na software developer. And the cool thing about\u00a0\u00a0",
+      "start": 6514.44,
+      "duration": 5.94
+    },
+    {
+      "text": "this course, is that whatever you learn, you\u00a0\nwill be deploying it into a real server using\u00a0\u00a0",
+      "start": 6520.38,
+      "duration": 7.11
+    },
+    {
+      "text": "Amazon Elastic Beanstalk. And upon completion,\u00a0\nthe skills acquired in this course, it will help\u00a0\u00a0",
+      "start": 6527.49,
+      "duration": 7.8
+    },
+    {
+      "text": "you apply for jobs because it will help you with\u00a0\na lot of great important concepts that a software\u00a0\u00a0",
+      "start": 6535.29,
+      "duration": 6.45
+    },
+    {
+      "text": "engineer should know. Also, you can start your\u00a0\nown projects, university projects, and pretty\u00a0\u00a0",
+      "start": 6541.74,
+      "duration": 6.24
+    },
+    {
+      "text": "much if you are a developer, you should be aware\u00a0\nof this awesome framework and how to use it inside\u00a0\u00a0",
+      "start": 6547.98,
+      "duration": 7.14
+    },
+    {
+      "text": "out. This is all for now. Go ahead and check out\u00a0\nmy YouTube channel where I've got more content\u00a0\u00a0",
+      "start": 6555.12,
+      "duration": 7.17
+    },
+    {
+      "text": "similar to this. It was a pleasure teaching\u00a0\nyou and I'll catch you in the next one. See ya",
+      "start": 6562.29,
+      "duration": 5.64
+    }
+  ]
+}
