@@ -1,4 +1,4 @@
-# 🎓 Course RAG Assistant
+#  Course RAG Assistant
 
 A fully local **Retrieval-Augmented Generation (RAG)** system that helps users find **where specific topics are taught in an online course** by querying YouTube video transcripts.
 
@@ -6,7 +6,7 @@ The system retrieves relevant video segments using semantic search and generates
 
 ---
 
-## 🚀 Features
+##  Features
 
 - Semantic search over course content
 - Retrieval using FAISS vector database
@@ -18,8 +18,8 @@ The system retrieves relevant video segments using semantic search and generates
 
 ---
 
-## 🧠 How It Works (Architecture)
-
+##  How It Works (Architecture)
+```text
 User Query
 ↓
 Embedding (MiniLM)
@@ -31,13 +31,13 @@ Relevant Transcript Chunks
 Local LLM (Ollama)
 ↓
 Grounded Answer + Video Links
-
+```
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
-
+```text
 youtube-course-rag/
 │
 ├── data/
@@ -58,10 +58,10 @@ youtube-course-rag/
 ├── streamlit_rag_ui.py
 ├── requirements.txt
 └── README.md
-
+```
 ---
 
-## 📊 Dataset
+##  Dataset
 
 The system uses **publicly available YouTube course videos** from:
 
